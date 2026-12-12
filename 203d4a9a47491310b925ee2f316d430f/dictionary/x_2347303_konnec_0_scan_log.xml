@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="f4c8fd47642f4a33b5878c6aa0938309" label="Scan Audit Log" name="x_2347303_konnec_0_scan_log" type="collection">
+        <element choice="3" label="Result" max_length="40" name="result" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Expired" sequence="3" value="expired"/>
+                <element inactive_on_update="false" label="Success" sequence="1" value="success"/>
+                <element inactive_on_update="false" label="Invalid" sequence="4" value="invalid"/>
+                <element inactive_on_update="false" label="Already used" sequence="2" value="already_used"/>
+            </choice>
+        </element>
+        <element label="Scan time" max_length="40" name="scan_time" type="glide_date_time"/>
+        <element choice="3" label="Scan type" max_length="40" name="scan_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Entry" sequence="1" value="Entry"/>
+                <element inactive_on_update="false" label="Food" sequence="2" value="Food"/>
+            </choice>
+        </element>
+        <element label="Scanned by" max_length="32" name="scanned_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element display="true" label="Registration" mandatory="true" max_length="32" name="registration" reference="x_2347303_konnec_0_reg" reference_cascade_rule="none" type="reference"/>
+        <index name="index">
+            <element name="registration"/>
+        </index>
+        <index name="index2">
+            <element name="scanned_by"/>
+        </index>
+    </element>
+</database>

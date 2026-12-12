@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>true</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_2347303_konnec_0_reg</collection>
+        <condition table="x_2347303_konnec_0_reg">qr_tokenISNOTEMPTY^EQ<item endquery="false" field="qr_token" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>activate.life.cycle.migration</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>engine</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<div style="background-color: #f4f6f9; padding: 30px 15px; font-family: Arial, Helvetica, sans-serif; color: #1f2937;">
+<table style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0;" role="presentation" width="100%" cellspacing="0" cellpadding="0"><!-- Header Banner -->
+<tbody>
+<tr>
+<td style="background-color: #0f2942; padding: 22px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="vertical-align: middle;">
+<table role="presentation" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="padding-right: 12px; vertical-align: middle;"><img style="display: block; border-radius: 8px;" src="sn_events_icon.png" alt="ServiceNow" width="34" height="34"></td>
+<td style="color: #ffffff; font-size: 20px; font-weight: bold; letter-spacing: 0.3px; vertical-align: middle;">ServiceNow Events</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td style="vertical-align: middle;" align="right"><span style="background-color: #62d84e; color: #0b2419; font-size: 12px; font-weight: bold; padding: 6px 12px; border-radius: 20px; display: inline-block;"> ✓ Registration Confirmed </span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<!-- Greeting & Intro -->
+<tr>
+<td style="padding: 28px 28px 10px 28px;">
+<p style="margin: 0 0 12px 0; font-size: 16px; font-weight: bold; color: #0f2942;">Hi ${full_name},</p>
+<p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #4b5563;">Your registration for <strong>${event.event_name}</strong> is complete! Please keep this email handy&mdash;your official QR event pass and entry details are below.</p>
+</td>
+</tr>
+<!-- Embedded QR Pass from Mail Script -->
+<tr>
+<td style="padding: 0 28px 20px 28px;" align="center">${mail_script:render_event_qr}</td>
+</tr>
+<!-- Important Check-In Instructions -->
+<tr>
+<td style="padding: 0 28px 28px 28px;">
+<div style="background-color: #eef6ff; border-left: 4px solid #1d4ed8; border-radius: 4px; padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #1e3a8a;"><strong>Important Check-In Instructions:</strong>
+<ul style="margin: 8px 0 0 0; padding-left: 18px;">
+<li>Present this QR code at the registration desk along with your valid <strong>Photo ID</strong>.</li>
+<li>This QR code is valid for <strong>one-time entry only</strong> and automatically invalidates once scanned.</li>
+<li>Your digital <strong>food coupons</strong> will be generated and activated immediately after check-in.</li>
+</ul>
+</div>
+</td>
+</tr>
+<!-- Footer -->
+<tr>
+<td style="background-color: #f8fafc; padding: 18px 28px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.5;">
+<p style="margin: 0 0 4px 0;"><strong>ServiceNow Event Management Team</strong></p>
+<p style="margin: 0;">This is an automated confirmation email. Please do not reply directly to this message.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Send Event Pass</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields>email</recipient_fields>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Your Official Event Pass: ${event.event_name}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:22:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>97d81a5247c91310b925ee2f316d43b9</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Send Event Pass</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sysevent_email_action_97d81a5247c91310b925ee2f316d43b9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 03:44:34</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>97d81a5247c91310b925ee2f316d43b9</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:29:47</sys_created_on>
+        <sys_id>d80b165647c91310b925ee2f316d437a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:29:47</sys_updated_on>
+        <table>sysevent_email_action</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

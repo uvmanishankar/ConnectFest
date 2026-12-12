@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_2347303_konnec_0_otp_log</collection>
+        <condition/>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>x_2347303_konnec_0.send_otp</event_name>
+        <event_parm_1>true</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>event</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<div style="background-color: #f4f6f9; padding: 30px 15px; font-family: Arial, Helvetica, sans-serif; color: #1f2937;">
+<table style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0;" role="presentation" width="100%" cellspacing="0" cellpadding="0"><!-- Header Banner -->
+<tbody>
+<tr>
+<td style="background-color: #0f2942; padding: 22px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="vertical-align: middle;">
+<table role="presentation" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="padding-right: 12px; vertical-align: middle;">
+<div style="width: 34px; height: 34px; background-color: #1c3b57; border: 1px solid #355876; border-radius: 8px; text-align: center; line-height: 34px;">&nbsp;</div>
+</td>
+<td style="color: #ffffff; font-size: 20px; font-weight: bold; letter-spacing: 0.3px; vertical-align: middle;">ServiceNow Events</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td style="vertical-align: middle;" align="right"><span style="background-color: #1c3b57; color: #62d84e; border: 1px solid #62d84e; font-size: 12px; font-weight: bold; padding: 5px 12px; border-radius: 20px; display: inline-block;"> OTP Verification </span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<!-- Body Content -->
+<tr>
+<td style="padding: 28px 28px 16px 28px;">
+<p style="margin: 0 0 12px 0; font-size: 16px; font-weight: bold; color: #0f2942;">Verify your email address</p>
+<p style="margin: 0 0 22px 0; font-size: 14px; line-height: 1.6; color: #4b5563;">Use the one-time verification code below to complete your event registration on the ServiceNow Events Portal.</p>
+<!-- OTP Highlight Box -->
+<div style="background-color: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 22px 16px; text-align: center; margin-bottom: 22px;">
+<p style="margin: 0 0 8px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.2px; color: #64748b;">One-Time Verification Code</p>
+<p style="margin: 0; font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: bold; letter-spacing: 8px; color: #0f2942;">${event.parm2}</p>
+<p style="margin: 10px 0 0 0; font-size: 12px; color: #b45309; font-weight: bold;">⏰ Valid for 5 minutes only</p>
+</div>
+<!-- Security Notice -->
+<div style="background-color: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 4px; padding: 12px 16px; font-size: 13px; line-height: 1.5; color: #92400e;"><strong>Security Notice:</strong> Never share this code with anyone. ServiceNow event coordinators will never ask you for your OTP. If you did not request this code, you can safely ignore this email.</div>
+</td>
+</tr>
+<!-- Footer -->
+<tr>
+<td style="background-color: #f8fafc; padding: 18px 28px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.5;">
+<p style="margin: 0 0 4px 0;"><strong>ServiceNow Event Management Team</strong></p>
+<p style="margin: 0;">This is an automated security email. Please do not reply directly to this message.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>OTP Notification</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields/>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>KonnectFest verification code · ${sys_created_on}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:18:31</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>9cf6569e47891310b925ee2f316d433b</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>OTP Notification</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sysevent_email_action_9cf6569e47891310b925ee2f316d433b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 10:47:46</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>9cf6569e47891310b925ee2f316d433b</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:19:47</sys_created_on>
+        <sys_id>71b81a5247c91310b925ee2f316d4320</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:19:47</sys_updated_on>
+        <table>sysevent_email_action</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

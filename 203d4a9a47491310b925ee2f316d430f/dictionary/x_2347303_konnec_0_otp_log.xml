@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="16be3a2bb6284118b5328ee82b58793c" label="OTP Verification" name="x_2347303_konnec_0_otp_log" type="collection">
+        <element label="OTP hash" max_length="128" name="otp_hash" type="string"/>
+        <element label="Request IP" max_length="45" name="request_ip" type="string"/>
+        <element label="Expires at" max_length="40" name="expires_at" type="glide_date_time"/>
+        <element default="0" label="Attempts" max_length="0" name="attempts" type="integer"/>
+        <element display="true" label="Email" mandatory="true" max_length="100" name="email" type="string"/>
+        <element label="Is verified" max_length="0" name="is_verified" type="boolean"/>
+        <index name="index">
+            <element name="email"/>
+        </index>
+    </element>
+</database>

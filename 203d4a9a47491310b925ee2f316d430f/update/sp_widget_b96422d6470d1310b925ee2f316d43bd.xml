@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $element, $timeout, $window) {
+    var c = this;
+
+    c.mode = 'entry';
+    c.result = null;
+    c.manualToken = '';
+    c.busy = false;
+    c.camera = { on: false, starting: false, msg: '', id: null };
+    c.cameras = [];
+    c.history = [];
+    c.stats = { checkedIn: 0, meals: 0, rejected: 0 };
+
+    var HISTORY_MAX = 12;
+    var DEBOUNCE_MS = 3000;
+    var readerId = 'kf-qr-' + $scope.$id;
+    var qr = null;
+    var lastText = '', lastTime = 0;
+    var audioCtx = null;
+
+    function readerEl() {
+        var el = $element[0].querySelector('.kf-reader');
+        if (el && !el.id) el.id = readerId;
+        return el;
+    }
+
+    /* ---------- feedback: beep + vibrate ---------- */
+    function feedback(ok) {
+        try {
+            if (navigator.vibrate) navigator.vibrate(ok ? 80 : [120, 60, 120]);
+            var AC = $window.AudioContext || $window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = audioCtx || new AC();
+            var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.value = ok ? 880 : 240;
+            g.gain.value = 0.08;
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start();
+            o.stop(audioCtx.currentTime + (ok ? 0.12 : 0.3));
+        } catch (e) { /* non-critical */ }
+    }
+
+    /* ---------- history / stats ---------- */
+    function record(res) {
+        if (!res) return;
+        var kind = 'info', label = 'Valid';
+        if (res.status === 'checked_in') { kind = 'ok'; label = 'Checked in'; c.stats.checkedIn++; }
+        else if (res.status === 'redeemed') { kind = 'ok'; label = 'Redeemed'; c.stats.meals++; }
+        else if (res.status === 'error') { kind = 'bad'; label = res.title || 'Rejected'; c.stats.rejected++; }
+        c.history.unshift({ time: Date.now(), mode: c.mode, name: res.full_name, kind: kind, label: label });
+        if (c.history.length > HISTORY_MAX) c.history.length = HISTORY_MAX;
+    }
+
+    function serverError() {
+        return { status: 'error', title: 'Connection problem', msg: 'Could not reach the server. Check the connection and try again.' };
+    }
+
+    /* ---------- actions ---------- */
+    c.setMode = function(m) {
+        if (c.mode === m || c.busy) return;
+        c.mode = m;
+        c.result = null;
+        c.manualToken = '';
+        lastText = '';
+    };
+
+    c.lookupToken = function(token) {
+        token = String(token || '').trim();
+        if (!token || c.busy) return;
+        c.busy = true;
+        c.result = null;
+        c.server.get({ action: 'lookup', mode: c.mode, token: token }).then(function(r) {
+            c.busy = false;
+            c.result = r.data.result || serverError();
+            if (c.result.status !== 'valid') record(c.result);
+            feedback(c.result.status !== 'error');
+        }, function() {
+            c.busy = false;
+            c.result = serverError();
+            feedback(false);
+        });
+    };
+
+    c.confirmCheckIn = function() {
+        if (!c.result || !c.result.qr_token || c.busy) return;
+        var who = c.result.full_name;
+        c.busy = true;
+        c.server.get({ action: 'checkin', token: c.result.qr_token }).then(function(r) {
+            c.busy = false;
+            c.result = r.data.result || serverError();
+            if (!c.result.full_name) c.result.full_name = who;
+            record(c.result);
+            feedback(c.result.status !== 'error');
+        }, function() {
+            c.busy = false;
+            c.result = serverError();
+            feedback(false);
+        });
+    };
+
+    c.resetScanner = function() {
+        c.result = null;
+        c.manualToken = '';
+        lastText = '';
+    };
+
+    /* ---------- camera (Html5Qrcode with custom UI) ---------- */
+    function onScan(text) {
+        if (c.busy || c.result) return;
+        var now = Date.now();
+        if (text === lastText && now - lastTime < DEBOUNCE_MS) return;
+        lastText = text;
+        lastTime = now;
+        $scope.$evalAsync(function() { c.lookupToken(text); });
+    }
+
+    function describe(err) {
+        var s = String((err && (err.name || err.message)) || err || '');
+        if (/NotAllowed|Permission/i.test(s)) return 'Camera permission was denied. Allow camera access in the browser and try again.';
+        if (/NotFound|no camera|Requested device not found/i.test(s)) return 'No camera was found on this device. Use manual entry below.';
+        if (/NotReadable|in use/i.test(s)) return 'The camera is in use by another app. Close it and try again.';
+        return 'Unable to start the camera. You can still verify codes manually below.';
+    }
+
+    function loadCameras() {
+        if (c.cameras.length || !$window.Html5Qrcode || !$window.Html5Qrcode.getCameras) return;
+        $window.Html5Qrcode.getCameras().then(function(list) {
+            $scope.$evalAsync(function() {
+                c.cameras = (list || []).map(function(d, i) {
+                    return { id: d.id, label: d.label || ('Camera ' + (i + 1)) };
+                });
+            });
+        }, function() {});
+    }
+
+    c.startCamera = function() {
+        if (c.camera.on || c.camera.starting) return;
+        c.camera.msg = '';
+
+        if (typeof $window.Html5Qrcode === 'undefined') {
+            c.camera.msg = 'The QR scanner library did not load. Ask an administrator to check the "html5-qrcode" widget dependency.';
+            return;
+        }
+        if (!$window.isSecureContext) {
+            c.camera.msg = 'The camera needs a secure (HTTPS) connection.';
+            return;
+        }
+
+        readerEl();
+        if (!qr) qr = new $window.Html5Qrcode(readerId);
+
+        c.camera.starting = true;
+        var source = c.camera.id ? c.camera.id : { facingMode: 'environment' };
+        qr.start(source, { fps: 10, qrbox: { width: 240, height: 240 }, aspectRatio: 1.3333 }, onScan, function() {})
+            .then(function() {
+                $scope.$evalAsync(function() {
+                    c.camera.on = true;
+                    c.camera.starting = false;
+                });
+                loadCameras();
+            })
+            .catch(function(err) {
+                $scope.$evalAsync(function() {
+                    c.camera.on = false;
+                    c.camera.starting = false;
+                    c.camera.msg = describe(err);
+                });
+            });
+    };
+
+    c.stopCamera = function() {
+        if (!qr || !c.camera.on) return Promise.resolve();
+        return qr.stop().then(function() {
+            $scope.$evalAsync(function() { c.camera.on = false; });
+        }, function() {
+            $scope.$evalAsync(function() { c.camera.on = false; });
+        });
+    };
+
+    c.switchCamera = function() {
+        c.stopCamera().then(function() {
+            $scope.$evalAsync(function() { c.startCamera(); });
+        });
+    };
+
+    $scope.$on('$destroy', function() {
+        if (qr && c.camera.on) { try { qr.stop(); } catch (e) {} }
+        if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+    });
+
+    // Auto-start once the template is rendered (falls back to the Start button on failure)
+    $timeout(function() { c.startCamera(); }, 300);
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$sn-infinite-blue: #032d42;
+$sn-blue-2: #0b4a6b;
+$sn-wasabi: #62d84e;
+$sn-teal: #1f8476;
+$sn-teal-dark: #17695e;
+$sn-teal-bg: #e6f4f1;
+$sn-border: #d5dde3;
+$sn-surface: #f6f8f9;
+$sn-text: #1b2a32;
+$sn-muted: #5b6b75;
+$sn-ok: #2e7d32;
+$sn-ok-bg: #e8f5e9;
+$sn-bad: #c62828;
+$sn-bad-bg: #fdecea;
+$sn-warn: #b26a00;
+$sn-font: 'Lato', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+
+/* ================= Base ================= */
+.kf-scan {
+  max-width: 680px;
+  margin: 24px auto;
+  background: #ffffff;
+  border: 1px solid $sn-border;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(3, 45, 66, 0.08);
+  overflow: hidden;
+  color: $sn-text;
+  font-family: $sn-font;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.kf-scan h1,
+.kf-scan h2,
+.kf-scan h3,
+.kf-scan p,
+.kf-scan dl,
+.kf-scan dd,
+.kf-scan button,
+.kf-scan input,
+.kf-scan select {
+  font-family: $sn-font;
+}
+.kf-scan .btn {
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+.kf-scan .btn:focus-visible { outline: 3px solid $sn-wasabi; outline-offset: 2px; }
+.kf-scan .btn-primary { background: $sn-infinite-blue; border-color: $sn-infinite-blue; color: #ffffff; }
+.kf-scan .btn-primary:hover,
+.kf-scan .btn-primary:focus { background: $sn-blue-2; border-color: $sn-blue-2; color: #ffffff; }
+.kf-scan .btn-primary[disabled] { background: #9fb2bd; border-color: #9fb2bd; color: #ffffff; opacity: 1; }
+.kf-scan .btn-success { background: $sn-teal; border-color: $sn-teal; color: #ffffff; }
+.kf-scan .btn-success:hover,
+.kf-scan .btn-success:focus { background: $sn-teal-dark; border-color: $sn-teal-dark; color: #ffffff; }
+.kf-scan .btn-default { background: #ffffff; border-color: $sn-border; color: $sn-infinite-blue; }
+.kf-scan .btn-default:hover { background: $sn-surface; }
+.kf-scan .btn-lg { padding: 10px 20px; font-size: 15px; }
+.kf-scan .form-control { border-radius: 6px; border-color: $sn-border; box-shadow: none; }
+.kf-scan .form-control:focus { border-color: $sn-teal; box-shadow: 0 0 0 3px rgba(31, 132, 118, 0.2); }
+
+/* ================= Header ================= */
+.kf-scan__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, $sn-infinite-blue 0%, $sn-blue-2 100%);
+  color: #ffffff;
+  padding: 18px 22px;
+  border-bottom: 4px solid $sn-wasabi;
+}
+.kf-scan__head h1 { margin: 0 0 2px; font-size: 19px; font-weight: 700; color: #ffffff; }
+.kf-scan__head p { margin: 0; font-size: 12px; color: #c9dbe5; }
+.kf-scan__brand { display: flex; align-items: center; gap: 12px; }
+.kf-scan__mark {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: $sn-wasabi;
+  color: $sn-infinite-blue;
+  font-weight: 900;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kf-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #c9dbe5;
+  white-space: nowrap;
+}
+.kf-live__dot { width: 8px; height: 8px; border-radius: 50%; background: #8aa0ad; display: inline-block; }
+.kf-live.is-on { color: #ffffff; }
+.kf-live.is-on .kf-live__dot { background: $sn-wasabi; animation: kf-pulse 1.4s infinite; }
+@keyframes kf-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(98, 216, 78, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(98, 216, 78, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(98, 216, 78, 0); }
+}
+
+/* ================= Stats ================= */
+.kf-stats { display: flex; border-bottom: 1px solid $sn-border; }
+.kf-stat { flex: 1; padding: 12px 8px; text-align: center; border-right: 1px solid $sn-border; }
+.kf-stat:last-child { border-right: 0; }
+.kf-stat__num { display: block; font-size: 22px; font-weight: 900; color: $sn-infinite-blue; line-height: 1.1; }
+.kf-stat__lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: $sn-muted; margin-top: 2px; }
+.kf-stat--bad .kf-stat__num { color: $sn-bad; }
+
+/* ================= Mode switch ================= */
+.kf-seg {
+  display: flex;
+  gap: 4px;
+  margin: 16px 22px 0;
+  padding: 4px;
+  background: $sn-surface;
+  border: 1px solid $sn-border;
+  border-radius: 10px;
+}
+.kf-seg__btn {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: $sn-muted;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.kf-seg__btn:hover { color: $sn-infinite-blue; }
+.kf-seg__btn:focus-visible { outline: 3px solid $sn-wasabi; outline-offset: 1px; }
+.kf-seg__btn.is-active { background: $sn-infinite-blue; color: #ffffff; box-shadow: 0 1px 3px rgba(3, 45, 66, 0.3); }
+
+.kf-scan__body { padding: 16px 22px 6px; }
+
+/* ================= Camera viewport ================= */
+.kf-view {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background: #0b1520;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.kf-view.is-paused .kf-reader { filter: grayscale(0.6) brightness(0.6); }
+.kf-reader { width: 100%; height: 100%; border: 0 !important; }
+.kf-reader video { width: 100% !important; height: 100% !important; object-fit: cover; }
+.kf-reader #qr-shaded-region { display: none !important; }
+
+.kf-view__frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.kf-view__frame span { position: absolute; width: 28px; height: 28px; border: 4px solid $sn-wasabi; }
+.kf-view__frame span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+.kf-view__frame span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+.kf-view__frame span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+.kf-view__frame span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+.kf-view__frame:after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  top: 10%;
+  background: rgba(98, 216, 78, 0.85);
+  box-shadow: 0 0 8px $sn-wasabi;
+  animation: kf-scanline 2s ease-in-out infinite;
+}
+@keyframes kf-scanline { 0%, 100% { top: 10%; } 50% { top: 88%; } }
+
+.kf-view__overlay {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+  color: #e2e8f0;
+  background: rgba(3, 45, 66, 0.88);
+}
+.kf-view__overlay p { margin: 0; font-size: 14px; max-width: 360px; }
+.kf-view__overlay--soft { background: rgba(3, 45, 66, 0.45); }
+.kf-view__icon { font-size: 34px; }
+.kf-spinner {
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: kf-spin 0.8s linear infinite;
+}
+@keyframes kf-spin { to { transform: rotate(360deg); } }
+
+.kf-cam-bar { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.kf-cam-bar select { max-width: 260px; }
+
+.kf-manual { display: flex; gap: 8px; margin: 14px 0 10px; }
+.kf-manual .form-control { height: 40px; flex: 1; }
+.kf-manual .btn { height: 40px; min-width: 92px; }
+
+/* ================= Result cards ================= */
+.kf-card {
+  margin: 8px 22px 18px;
+  border: 1px solid $sn-border;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  animation: kf-in 0.18s ease-out;
+}
+@keyframes kf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.kf-card__bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid $sn-border;
+}
+.kf-card__bar h2 { margin: 0 0 2px; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.kf-card__bar p { margin: 0; font-size: 13px; opacity: 0.9; }
+.kf-card__icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 16px;
+}
+.kf-card__note { margin: 0 16px 12px; font-size: 12px; color: $sn-muted; }
+.kf-card__actions { display: flex; gap: 10px; padding: 4px 16px 16px; flex-wrap: wrap; }
+.kf-card__actions .btn { flex: 1; min-width: 140px; }
+
+.kf-card--valid { border-color: $sn-teal; }
+.kf-card--valid .kf-card__bar { background: $sn-teal-bg; color: $sn-teal-dark; }
+.kf-card--valid .kf-card__icon { background: $sn-teal; }
+
+.kf-card--success { border-color: $sn-ok; }
+.kf-card--success .kf-card__bar { background: $sn-ok-bg; color: $sn-ok; }
+.kf-card--success .kf-card__icon { background: $sn-ok; }
+
+.kf-card--error { border-color: $sn-bad; }
+.kf-card--error .kf-card__bar { background: $sn-bad-bg; color: $sn-bad; }
+.kf-card--error .kf-card__icon { background: $sn-bad; }
+
+/* ================= Attendee: photo beside details ================= */
+.kf-attendee {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px;
+}
+.kf-attendee__photo {
+  flex: 0 0 120px;
+  width: 120px;
+}
+.kf-attendee__photo img {
+  display: block;
+  width: 120px;
+  height: 150px;
+  max-width: 120px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  border: 3px solid $sn-teal;
+  box-shadow: 0 2px 6px rgba(3, 45, 66, 0.15);
+}
+.kf-attendee__nophoto {
+  width: 120px;
+  height: 150px;
+  border-radius: 8px;
+  background: $sn-surface;
+  border: 2px dashed $sn-border;
+  color: $sn-warn;
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+.kf-attendee .kf-kv { flex: 1; min-width: 0; }
+
+/* Key/value details */
+.kf-kv {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  column-gap: 12px;
+  row-gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  align-items: baseline;
+}
+.kf-kv dt {
+  color: $sn-muted;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.kf-kv dd { margin: 0; color: $sn-text; word-break: break-word; }
+.kf-kv .kf-kv__name { font-size: 17px; font-weight: 700; color: $sn-infinite-blue; }
+.kf-kv--inline { padding: 14px 16px 6px; }
+
+/* ================= History ================= */
+.kf-history {
+  border-top: 1px solid $sn-border;
+  padding: 14px 22px 18px;
+  background: $sn-surface;
+}
+.kf-history h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: $sn-infinite-blue; }
+.kf-history h3 small { color: $sn-muted; font-weight: 400; font-size: 12px; }
+.kf-history ul { list-style: none; margin: 0; padding: 0; }
+.kf-history li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e6ebee;
+  font-size: 13px;
+}
+.kf-history li:last-child { border-bottom: 0; }
+.kf-history__time { flex: 0 0 88px; color: $sn-muted; font-variant-numeric: tabular-nums; }
+.kf-history__type { flex: 0 0 44px; font-weight: 700; color: $sn-blue-2; }
+.kf-history__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.kf-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.kf-pill--ok { background: $sn-ok-bg; color: $sn-ok; }
+.kf-pill--bad { background: $sn-bad-bg; color: $sn-bad; }
+.kf-pill--info { background: $sn-teal-bg; color: $sn-teal-dark; }
+
+/* ================= Mobile ================= */
+@media (max-width: 560px) {
+  .kf-scan { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+  .kf-scan__head { padding: 14px 16px; }
+  .kf-seg { margin-left: 14px; margin-right: 14px; }
+  .kf-card { margin-left: 14px; margin-right: 14px; }
+  .kf-scan__body { padding-left: 14px; padding-right: 14px; }
+  .kf-history { padding-left: 14px; padding-right: 14px; }
+  .kf-view { height: 280px; }
+
+  /* photo stays beside details, just smaller */
+  .kf-attendee { gap: 12px; padding: 12px; }
+  .kf-attendee__photo { flex: 0 0 90px; width: 90px; }
+  .kf-attendee__photo img,
+  .kf-attendee__nophoto { width: 90px; height: 112px; max-width: 90px; }
+  .kf-kv { grid-template-columns: 1fr; row-gap: 2px; }
+  .kf-kv dd { margin-bottom: 6px; }
+  .kf-history__time { flex-basis: 72px; }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>coordinator_qr_scanner</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+    // Load the Lato font once per page
+    if (!document.getElementById('kf-font-lato')) {
+        var l = document.createElement('link');
+        l.id = 'kf-font-lato';
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap';
+        document.head.appendChild(l);
+    }
+}]]></link>
+        <name>Coordinator QR Scanner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    if (!input) return;
+
+    var REG_TABLE = 'x_2347303_konnec_0_reg';
+    var COUPON_TABLE = 'x_2347303_konnec_0_food_coupon';
+    var LOG_TABLE = 'x_2347303_konnec_0_scan_log';
+    var SCAN_ENTRY = 'Entry';
+    var SCAN_FOOD = 'Food';
+
+    function err(title, msg, extra) {
+        var r = { status: 'error', title: title, msg: msg };
+        if (extra) for (var k in extra) r[k] = extra[k];
+        data.result = r;
+    }
+
+    /* ---------- Authorisation ---------- */
+    if (!gs.hasRole('x_2347303_konnec_0.coordinator') && !gs.hasRole('x_2347303_konnec_0.admin')) {
+        return err('Not authorised', 'You do not have permission to scan passes.');
+    }
+
+    function logScan(regSysId, scanType, resultVal) {
+        var log = new GlideRecord(LOG_TABLE);
+        log.initialize();
+        if (regSysId) log.setValue('registration', regSysId);
+        log.setValue('scanned_by', gs.getUserID());
+        log.setValue('scan_time', new GlideDateTime());
+        log.setValue('scan_type', scanType);
+        log.setValue('result', resultVal);
+        log.insert();
+    }
+
+    function getPhotoUrl(regSysId) {
+        var att = new GlideRecord('sys_attachment');
+        att.addQuery('table_name', REG_TABLE);
+        att.addQuery('table_sys_id', regSysId);
+        att.addQuery('content_type', 'STARTSWITH', 'image/');
+        att.orderByDesc('sys_created_on');
+        att.setLimit(1);
+        att.query();
+        return att.next() ? '/sys_attachment.do?sys_id=' + att.getUniqueValue() : '';
+    }
+
+    function isExpired(reg) {
+        var exp = reg.getValue('qr_expiry');
+        return exp ? new GlideDateTime().after(new GlideDateTime(exp)) : false;
+    }
+
+    var token = String(input.token || '').trim();
+
+    /* ---------- 1. LOOK UP ENTRY PASS ---------- */
+    if (input.action === 'lookup' && input.mode === 'entry') {
+        var reg = new GlideRecord(REG_TABLE);
+        if (!token || !reg.get('qr_token', token)) {
+            logScan('', SCAN_ENTRY, 'invalid');
+            return err('Invalid pass', 'This QR code is not a KonnectFest event pass.');
+        }
+
+        var regId = reg.getUniqueValue();
+        var who = { full_name: reg.getValue('full_name') };
+        var qrStatus = reg.getValue('qr_status');
+
+        if (qrStatus === 'used') {
+            logScan(regId, SCAN_ENTRY, 'already_used');
+            return err('Already checked in', 'This pass was used at ' + reg.checked_in_at.getDisplayValue() +
+                (reg.checked_in_by.nil() ? '' : ' by ' + reg.checked_in_by.getDisplayValue()) + '.', who);
+        }
+        if (qrStatus === 'revoked') {
+            logScan(regId, SCAN_ENTRY, 'invalid');
+            return err('Pass revoked', 'This pass has been revoked. Direct the attendee to the help desk.', who);
+        }
+        if (qrStatus === 'expired' || isExpired(reg)) {
+            if (qrStatus !== 'expired') {
+                reg.setValue('qr_status', 'expired');
+                reg.update();
+            }
+            logScan(regId, SCAN_ENTRY, 'expired');
+            return err('Pass expired', 'This pass is no longer valid.', who);
+        }
+
+        data.result = {
+            status: 'valid',
+            qr_token: reg.getValue('qr_token'),
+            full_name: reg.getValue('full_name'),
+            email: reg.getValue('email'),
+            phone: reg.getValue('phone'),
+            event_name: reg.event.event_name.toString(),
+            qr_expiry: reg.qr_expiry.getDisplayValue(),
+            photo_url: getPhotoUrl(regId)
+        };
+        return;
+    }
+
+    /* ---------- 2. CONFIRM CHECK-IN ---------- */
+    if (input.action === 'checkin') {
+        var gr = new GlideRecord(REG_TABLE);
+        if (!token || !gr.get('qr_token', token)) {
+            return err('Invalid pass', 'This pass could not be found.');
+        }
+        var name = gr.getValue('full_name');
+
+        if (gr.getValue('qr_status') !== 'active') {
+            return err('Pass no longer active', 'This pass was checked in or changed by someone else a moment ago.', { full_name: name });
+        }
+        if (isExpired(gr)) {
+            gr.setValue('qr_status', 'expired');
+            gr.update();
+            logScan(gr.getUniqueValue(), SCAN_ENTRY, 'expired');
+            return err('Pass expired', 'This pass expired before check-in was confirmed.', { full_name: name });
+        }
+
+        gr.setValue('qr_status', 'used');
+        gr.setValue('checked_in_at', new GlideDateTime());
+        gr.setValue('checked_in_by', gs.getUserID());
+        gr.update();
+
+        logScan(gr.getUniqueValue(), SCAN_ENTRY, 'success');
+        data.result = {
+            status: 'checked_in',
+            title: 'Checked in',
+            msg: 'Welcome! Food coupons have been generated and emailed.',
+            full_name: name,
+            event_name: gr.event.event_name.toString()
+        };
+        return;
+    }
+
+    /* ---------- 3. REDEEM FOOD COUPON ---------- */
+    if (input.action === 'lookup' && input.mode === 'food') {
+        var cpn = new GlideRecord(COUPON_TABLE);
+        if (!token || !cpn.get('coupon_code', token)) {
+            logScan('', SCAN_FOOD, 'invalid');
+            return err('Invalid coupon', 'This QR code is not a KonnectFest food coupon.');
+        }
+
+        var cpnWho = { full_name: cpn.registration.full_name.toString(), meal_type: cpn.meal_type.getDisplayValue() };
+
+        if (cpn.getValue('status') !== 'available') {
+            logScan(cpn.getValue('registration'), SCAN_FOOD, 'already_used');
+            return err('Already redeemed', cpn.meal_type.getDisplayValue() + ' coupon was redeemed at ' +
+                cpn.redeemed_at.getDisplayValue() + '.', cpnWho);
+        }
+
+        cpn.setValue('status', 'redeemed');
+        cpn.setValue('redeemed_at', new GlideDateTime());
+        cpn.setValue('redeemed_by', gs.getUserID());
+        cpn.update();
+
+        logScan(cpn.getValue('registration'), SCAN_FOOD, 'success');
+        data.result = {
+            status: 'redeemed',
+            title: cpn.meal_type.getDisplayValue() + ' redeemed',
+            msg: 'Coupon accepted. Serve the meal.',
+            full_name: cpnWho.full_name,
+            meal_type: cpnWho.meal_type,
+            event_name: cpn.event.event_name.toString()
+        };
+        return;
+    }
+
+    err('Unknown request', 'Unsupported action.');
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:10:50</sys_created_on>
+        <sys_id>b96422d6470d1310b925ee2f316d43bd</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Coordinator QR Scanner</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sp_widget_b96422d6470d1310b925ee2f316d43bd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 11:20:25</sys_updated_on>
+        <template><![CDATA[<div class="kf-scan">
+  <header class="kf-scan__head">
+    <div class="kf-scan__brand">
+      <span class="kf-scan__mark" aria-hidden="true">K</span>
+      <div>
+        <h1>Coordinator Scanner</h1>
+        <p>KonnectFest · Gate &amp; food counter verification</p>
+      </div>
+    </div>
+    <span class="kf-live" ng-class="{'is-on': c.camera.on}">
+      <span class="kf-live__dot" aria-hidden="true"></span>{{c.camera.on ? 'Camera live' : 'Camera off'}}
+    </span>
+  </header>
+
+  <!-- Session stats -->
+  <div class="kf-stats">
+    <div class="kf-stat"><span class="kf-stat__num">{{c.stats.checkedIn}}</span><span class="kf-stat__lbl">Checked in</span></div>
+    <div class="kf-stat"><span class="kf-stat__num">{{c.stats.meals}}</span><span class="kf-stat__lbl">Meals redeemed</span></div>
+    <div class="kf-stat kf-stat--bad"><span class="kf-stat__num">{{c.stats.rejected}}</span><span class="kf-stat__lbl">Rejected</span></div>
+  </div>
+
+  <!-- Mode -->
+  <div class="kf-seg" role="tablist" aria-label="Scan mode">
+    <button type="button" role="tab" class="kf-seg__btn" aria-selected="{{c.mode === 'entry'}}"
+            ng-class="{'is-active': c.mode === 'entry'}" ng-click="c.setMode('entry')">
+      <span aria-hidden="true">&#127915;</span> Entry check-in
+    </button>
+    <button type="button" role="tab" class="kf-seg__btn" aria-selected="{{c.mode === 'food'}}"
+            ng-class="{'is-active': c.mode === 'food'}" ng-click="c.setMode('food')">
+      <span aria-hidden="true">&#127860;</span> Food coupon
+    </button>
+  </div>
+
+  <div class="kf-scan__body">
+    <!-- Camera -->
+    <div class="kf-view" ng-class="{'is-paused': c.busy || c.result}">
+      <div class="kf-reader"></div>
+      <div class="kf-view__frame" ng-if="c.camera.on && !c.result && !c.busy" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="kf-view__overlay" ng-if="!c.camera.on">
+        <span class="kf-view__icon" aria-hidden="true">&#128247;</span>
+        <p>{{c.camera.msg || 'Start the camera to scan ' + (c.mode === 'entry' ? 'QR event passes.' : 'food coupons.')}}</p>
+        <button type="button" class="btn btn-primary" ng-click="c.startCamera()" ng-disabled="c.camera.starting">
+          {{c.camera.starting ? 'Starting…' : 'Start camera'}}
+        </button>
+      </div>
+      <div class="kf-view__overlay kf-view__overlay--soft" ng-if="c.camera.on && (c.busy || c.result)">
+        <p ng-if="c.busy"><span class="kf-spinner" aria-hidden="true"></span> Verifying…</p>
+        <p ng-if="!c.busy">Scanning paused</p>
+      </div>
+    </div>
+
+    <div class="kf-cam-bar" ng-if="c.camera.on">
+      <select class="form-control input-sm" ng-if="c.cameras.length > 1" aria-label="Camera"
+              ng-model="c.camera.id" ng-change="c.switchCamera()"
+              ng-options="cam.id as cam.label for cam in c.cameras"></select>
+      <button type="button" class="btn btn-default btn-sm" ng-click="c.stopCamera()">Stop camera</button>
+    </div>
+
+    <!-- Manual entry -->
+    <form class="kf-manual" ng-submit="c.lookupToken(c.manualToken)">
+      <label for="kfManual" class="sr-only">Manual code</label>
+      <input id="kfManual" type="text" class="form-control" ng-model="c.manualToken" autocomplete="off"
+             placeholder="{{c.mode === 'entry' ? 'Or type the QR pass token' : 'Or type the coupon code'}}" />
+      <button type="submit" class="btn btn-primary" ng-disabled="!c.manualToken || c.busy">Verify</button>
+    </form>
+  </div>
+
+  <!-- ============ RESULT: VALID PASS ============ -->
+  <section class="kf-card kf-card--valid" ng-if="c.result.status === 'valid'" aria-live="assertive">
+    <div class="kf-card__bar">
+      <span class="kf-card__icon">&#10003;</span>
+      <div><h2>Valid event pass</h2><p>Match the attendee's face to the photo before confirming.</p></div>
+    </div>
+    <div class="kf-attendee">
+      <div class="kf-attendee__photo">
+        <img ng-if="c.result.photo_url" ng-src="{{c.result.photo_url}}" alt="Registered photo of {{c.result.full_name}}" />
+        <div ng-if="!c.result.photo_url" class="kf-attendee__nophoto">No photo on file</div>
+      </div>
+      <dl class="kf-kv">
+        <dt>Attendee</dt><dd class="kf-kv__name">{{c.result.full_name}}</dd>
+        <dt>Event</dt><dd>{{c.result.event_name}}</dd>
+        <dt>Email</dt><dd>{{c.result.email}}</dd>
+        <dt>Phone</dt><dd>{{c.result.phone || '—'}}</dd>
+        <dt>Pass valid until</dt><dd>{{c.result.qr_expiry || '—'}}</dd>
+      </dl>
+    </div>
+    <p class="kf-card__note">Confirming marks this pass as used and generates the attendee's food coupons.</p>
+    <div class="kf-card__actions">
+      <button type="button" class="btn btn-success btn-lg" ng-click="c.confirmCheckIn()" ng-disabled="c.busy">
+        {{c.busy ? 'Checking in…' : 'Confirm check-in'}}
+      </button>
+      <button type="button" class="btn btn-default btn-lg" ng-click="c.resetScanner()" ng-disabled="c.busy">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT: SUCCESS ============ -->
+  <section class="kf-card kf-card--success" ng-if="c.result.status === 'checked_in' || c.result.status === 'redeemed'" role="status">
+    <div class="kf-card__bar">
+      <span class="kf-card__icon">&#10003;</span>
+      <div><h2>{{c.result.title}}</h2><p>{{c.result.msg}}</p></div>
+    </div>
+    <dl class="kf-kv kf-kv--inline" ng-if="c.result.full_name">
+      <dt>Attendee</dt><dd>{{c.result.full_name}}</dd>
+      <dt ng-if="c.result.meal_type">Meal</dt><dd ng-if="c.result.meal_type">{{c.result.meal_type}}</dd>
+      <dt ng-if="c.result.event_name">Event</dt><dd ng-if="c.result.event_name">{{c.result.event_name}}</dd>
+    </dl>
+    <div class="kf-card__actions">
+      <button type="button" class="btn btn-primary btn-lg" ng-click="c.resetScanner()">Scan next</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT: ERROR ============ -->
+  <section class="kf-card kf-card--error" ng-if="c.result.status === 'error'" role="alert">
+    <div class="kf-card__bar">
+      <span class="kf-card__icon">&#10005;</span>
+      <div><h2>{{c.result.title || 'Rejected'}}</h2><p>{{c.result.msg}}</p></div>
+    </div>
+    <dl class="kf-kv kf-kv--inline" ng-if="c.result.full_name">
+      <dt>Attendee</dt><dd>{{c.result.full_name}}</dd>
+    </dl>
+    <div class="kf-card__actions">
+      <button type="button" class="btn btn-primary btn-lg" ng-click="c.resetScanner()">Scan next</button>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="kf-history" ng-if="c.history.length">
+    <h3>Recent scans <small>this session</small></h3>
+    <ul>
+      <li ng-repeat="h in c.history track by $index">
+        <span class="kf-history__time">{{h.time | date:'h:mm:ss a'}}</span>
+        <span class="kf-history__type">{{h.mode === 'entry' ? 'Entry' : 'Food'}}</span>
+        <span class="kf-history__name">{{h.name || '—'}}</span>
+        <span class="kf-pill" ng-class="'kf-pill--' + h.kind">{{h.label}}</span>
+      </li>
+    </ul>
+  </section>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>b96422d6470d1310b925ee2f316d43bd</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:10:51</sys_created_on>
+        <sys_id>7d6422d6470d1310b925ee2f316d43c4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:10:51</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

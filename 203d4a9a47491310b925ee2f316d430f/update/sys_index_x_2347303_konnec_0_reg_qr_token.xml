@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+    <sys_index action="INSERT_OR_UPDATE">
+        <access_method/>
+        <col_name_string>qr_token</col_name_string>
+        <index_col_name element="qr_token" name="x_2347303_konnec_0_reg">7125c65b49164c00a687f9e4e52a3af6<sys_dictionary element="qr_token" name="x_2347303_konnec_0_reg">7125c65b49164c00a687f9e4e52a3af6</sys_dictionary>
+        </index_col_name>
+        <logical_table_name>x_2347303_konnec_0_reg</logical_table_name>
+        <sys_class_name>sys_index</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 12:39:40</sys_created_on>
+        <sys_id>18b950a6c2214c66af358bfdf0878c3a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2347303_konnec_0_reg</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_index_x_2347303_konnec_0_reg_qr_token</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 12:39:40</sys_updated_on>
+        <table/>
+        <unique_index>true</unique_index>
+    </sys_index>
+</record_update>

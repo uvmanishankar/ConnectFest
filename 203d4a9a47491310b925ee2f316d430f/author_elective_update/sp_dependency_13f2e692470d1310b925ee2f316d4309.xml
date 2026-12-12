@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_dependency">
+    <sp_dependency action="DELETE">
+        <module/>
+        <name>Coordinator QR Scanner</name>
+        <page_load>false</page_load>
+        <sp_portals/>
+        <sys_class_name>sp_dependency</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:05:04</sys_created_on>
+        <sys_id>13f2e692470d1310b925ee2f316d4309</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Coordinator QR Scanner</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sp_dependency_13f2e692470d1310b925ee2f316d4309</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:05:04</sys_updated_on>
+    </sp_dependency>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</application>
+        <file_path/>
+        <instance_id>5290c1d6eb85df10cbbffceacad0cd6d</instance_id>
+        <instance_name>dev514893</instance_name>
+        <merge_base/>
+        <name>sp_dependency_13f2e692470d1310b925ee2f316d4309</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_dependency"><sp_dependency action="INSERT_OR_UPDATE"><module/><name>Coordinator QR Scanner</name><page_load>false</page_load><sp_portals/><sys_class_name>sp_dependency</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-11 14:05:04</sys_created_on><sys_id>13f2e692470d1310b925ee2f316d4309</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Coordinator QR Scanner</sys_name><sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package><sys_policy/><sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope><sys_update_name>sp_dependency_13f2e692470d1310b925ee2f316d4309</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-11 14:05:04</sys_updated_on></sp_dependency></record_update>]]></payload>
+        <payload_hash>1215879081</payload_hash>
+        <record_name>Coordinator QR Scanner</record_name>
+        <reverted_from/>
+        <source>a89fcade47491310b925ee2f316d43bc</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:05:04</sys_created_on>
+        <sys_id>45136e16470d1310b925ee2f316d432c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2656bf88c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:05:04</sys_updated_on>
+        <type>Widget Dependency</type>
+        <update_guid>05136e16070d13100a280929e500212b</update_guid>
+        <update_guid_history>05136e16070d13100a280929e500212b:1215879081</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Coordinator QR Scanner">0d342e96470d1310b925ee2f316d4332</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:09:58</sys_created_on>
+        <sys_db_object display_value="" name="sp_dependency">sp_dependency</sys_db_object>
+        <sys_id>83e8782a00fa446fbeabfa3b1cc59879</sys_id>
+        <sys_metadata>13f2e692470d1310b925ee2f316d4309</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Coordinator QR Scanner</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_scope_delete display_value="">83fb333d1c474f98aac344faf2325040</sys_scope_delete>
+        <sys_update_name>sp_dependency_13f2e692470d1310b925ee2f316d4309</sys_update_name>
+        <sys_update_version display_value="sp_dependency_13f2e692470d1310b925ee2f316d4309">45136e16470d1310b925ee2f316d432c</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:09:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

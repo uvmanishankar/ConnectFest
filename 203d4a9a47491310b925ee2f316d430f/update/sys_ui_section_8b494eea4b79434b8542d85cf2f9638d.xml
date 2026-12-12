@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="OTP Verification" section_id="8b494eea4b79434b8542d85cf2f9638d" sys_domain="global" table="x_2347303_konnec_0_otp_log" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>182b4b61173f4ad3bdbe5dbd9454237f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>email</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>b8e7208ffcb14cc39b7ceab365c70c06</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>expires_at</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>60522ddb21e94efd92809ab8409b2081</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>attempts</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>b3e14990beb84fbcb515ddd0a31f2521</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>26928b7e2e5f4cc0a95f942ffc28e1ec</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>otp_hash</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>853af4fa9f534c3a970b42707886b737</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>is_verified</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>6ffc7912be664c68b24ad93ba5e48caf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>request_ip</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>9ff948c995674a1aab8bacde33d33c1c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>ded87e89187c48248374d2a0e05c1bea</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>OTP Verification</caption>
+            <header>false</header>
+            <name>x_2347303_konnec_0_otp_log</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>8b494eea4b79434b8542d85cf2f9638d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2347303_konnec_0_otp_log</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+            <sys_update_name>sys_ui_section_8b494eea4b79434b8542d85cf2f9638d</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

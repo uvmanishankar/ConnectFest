@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_widget_dependency">
+    <m2m_sp_widget_dependency action="INSERT_OR_UPDATE">
+        <sp_dependency display_value="MediaPipe Selfie Segmentation">d00eaaee47851310b925ee2f316d4359</sp_dependency>
+        <sp_widget display_value="Attendee Event Registration">efc4fa56478d1310b925ee2f316d43ff</sp_widget>
+        <sys_class_name>m2m_sp_widget_dependency</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 10:16:16</sys_created_on>
+        <sys_id>e3483a6647091310b925ee2f316d43bc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MediaPipe Selfie Segmentation.Attendee Event Registration</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>m2m_sp_widget_dependency_e3483a6647091310b925ee2f316d43bc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 10:16:16</sys_updated_on>
+    </m2m_sp_widget_dependency>
+</record_update>

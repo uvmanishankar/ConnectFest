@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.15.0",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "x-2347303-konnect-fest",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/x-2347303-konnect-fest@1.0.0?sys_scope_id=203d4a9a47491310b925ee2f316d430f",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNLICENSED"
+          }
+        }
+      ],
+      "purl": "pkg:servicenow/x-2347303-konnect-fest@1.0.0?sys_scope_id=203d4a9a47491310b925ee2f316d430f"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/x-2347303-konnect-fest@1.0.0?sys_scope_id=203d4a9a47491310b925ee2f316d430f"
+    }
+  ]
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_2347303_konnec_0/x-2347303-konnect-fest/1.0.0/bom.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 12:49:39</sys_created_on>
+        <sys_id>0e636940870d4ba69c387cf0992320c3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2347303_konnec_0/x-2347303-konnect-fest/1.0.0/bom.json</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_module_0e636940870d4ba69c387cf0992320c3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 12:49:39</sys_updated_on>
+    </sys_module>
+</record_update>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="cfc428ae8e924056aaf66c90b7781aff" label="Food Coupon" name="x_2347303_konnec_0_food_coupon" type="collection">
+        <element label="Event" max_length="32" name="event" reference="x_2347303_konnec_0_event" reference_cascade_rule="none" type="reference"/>
+        <element label="Redeemed by" max_length="32" name="redeemed_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element label="Registration" mandatory="true" max_length="32" name="registration" reference="x_2347303_konnec_0_reg" reference_cascade_rule="none" type="reference"/>
+        <element choice="3" label="Meal type" max_length="40" name="meal_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Breakfast" sequence="1" value="Breakfast"/>
+                <element inactive_on_update="false" label="Snacks" sequence="4" value="Snacks"/>
+                <element inactive_on_update="false" label="Lunch" sequence="2" value="Lunch"/>
+                <element inactive_on_update="false" label="Dinner" sequence="3" value="Dinner"/>
+            </choice>
+        </element>
+        <element display="true" label="Coupon code" mandatory="true" max_length="40" name="coupon_code" type="string"/>
+        <element choice="3" default="available" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Available" sequence="1" value="available"/>
+                <element inactive_on_update="false" label="Redeemed" sequence="2" value="redeemed"/>
+            </choice>
+        </element>
+        <element label="Redeemed at" max_length="40" name="redeemed_at" type="glide_date_time"/>
+        <index name="index" unique="true">
+            <element name="coupon_code"/>
+        </index>
+        <index name="index2">
+            <element name="event"/>
+        </index>
+        <index name="index3">
+            <element name="redeemed_by"/>
+        </index>
+        <index name="index4">
+            <element name="registration"/>
+        </index>
+    </element>
+</database>

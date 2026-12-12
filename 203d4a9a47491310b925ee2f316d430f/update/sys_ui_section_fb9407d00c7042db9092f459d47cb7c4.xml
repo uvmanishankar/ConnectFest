@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Registration" section_id="fb9407d00c7042db9092f459d47cb7c4" sys_domain="global" table="x_2347303_konnec_0_reg" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>7fd9ede59da949a19fb3843ad66c32af</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>event</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>c132c155aa43457aa5f1e84e11a685ca</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>full_name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>841e67532f4743a2b72961a0a5eb6f6a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>email</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>101b0b46d3644b89bcb161e2f7d87dd0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>phone</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>284b12c7f7ab425da5c59067410c82bc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>qr_token</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>771a764ae22342bbba106014b08795d7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>35a3aa4ba4ef41f88b9af5be2d9026bb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>qr_status</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>1abde5cee1184e8ebf1a07911679d9f3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>qr_expiry</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>7fdd8a0bf77f4d4c84bc5cdd3266f9b7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>checked_in_at</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>8f83a401e65e4a46aed47e4ecdc0b441</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>checked_in_by</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>340d34ace6d240fd892d07dd129aee4f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>dc673b80be254815a2409ec8f90029fd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>photo_id</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_id>6cfccef6b5b049ddb5b0ce9c825dcc9c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>photo_id_url</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-12 01:56:58</sys_created_on>
+            <sys_id>5906c1a247cd5310b925ee2f316d43de</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Registration" display_value="Registration" name="x_2347303_konnec_0_reg" sys_domain="global" view="Default view">fb9407d00c7042db9092f459d47cb7c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-12 01:56:58</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Registration</caption>
+            <header>false</header>
+            <name>x_2347303_konnec_0_reg</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fb9407d00c7042db9092f459d47cb7c4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2347303_konnec_0_reg</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+            <sys_update_name>sys_ui_section_fb9407d00c7042db9092f459d47cb7c4</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:42</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2347303_konnec_0_reg</collection>
+        <condition>current.qr_status.changesTo('used')</condition>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Generate Food Coupons</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    var eventId = current.getValue('event');
+    if (!eventId) {
+        gs.warn('KonnectFest: registration ' + current.getUniqueValue() + ' has no event; no food coupons generated.');
+        return;
+    }
+
+    var evt = new GlideRecord('x_2347303_konnec_0_event');
+    if (!evt.get(eventId)) {
+        gs.warn('KonnectFest: registration ' + current.getUniqueValue() + ' references a missing event; no food coupons generated.');
+        return;
+    }
+
+    // meal_types is a glide_list: a comma-separated value list.
+    var mealTypes = evt.getValue('meal_types');
+    if (!mealTypes) return;
+
+    var regId = current.getUniqueValue();
+    var meals = String(mealTypes).split(',');
+
+    for (var i = 0; i < meals.length; i++) {
+        var meal = (meals[i] || '').trim();
+        if (!meal) continue;
+
+        // Idempotent: never issue a second coupon for the same meal type.
+        var existing = new GlideAggregate('x_2347303_konnec_0_food_coupon');
+        existing.addQuery('registration', regId);
+        existing.addQuery('meal_type', meal);
+        existing.addAggregate('COUNT');
+        existing.query();
+        if (existing.next() && (parseInt(existing.getAggregate('COUNT'), 10) || 0) > 0) continue;
+
+        var cpn = new GlideRecord('x_2347303_konnec_0_food_coupon');
+        cpn.initialize();
+        cpn.setValue('registration', regId);
+        cpn.setValue('event', eventId);
+        cpn.setValue('meal_type', meal);
+        cpn.setValue('status', 'available');
+        cpn.setValue('coupon_code', 'FC-' + gs.generateGUID().substring(0, 12).toUpperCase());
+        cpn.insert();
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 03:25:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3ee919a647419310b925ee2f316d4373</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Generate Food Coupons</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_script_3ee919a647419310b925ee2f316d4373</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 03:25:47</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=3ee919a647419310b925ee2f316d4373"/>
+</record_update>
