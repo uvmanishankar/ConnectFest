@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>render_event_qr</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+    var token = current.getValue('qr_token');
+    var qrUrl = 'https://quickchart.io/qr?size=240&text=' + encodeURIComponent(token);
+
+    template.print('<div style="border:1px solid #d0d7de;border-radius:8px;padding:24px;max-width:440px;font-family:Arial,sans-serif;text-align:center;">');
+    template.print('<h2 style="margin-top:0;color:#0f2942;">' + current.event.event_name + ' - Official Event Pass</h2>');
+    template.print('<img src="' + qrUrl + '" alt="Event Pass QR" style="margin:14px 0;" />');
+    template.print('<p><strong>Attendee:</strong> ' + current.full_name + '</p>');
+    template.print('<p><strong>Event Start:</strong> ' + current.event.start_date.getDisplayValue() + '</p>');
+    template.print('<p><strong>Venue:</strong> ' + current.event.venue + '</p>');
+    template.print('<p style="background:#fff3cd;padding:8px;border-radius:4px;"><strong>QR Valid Until:</strong> ' + current.qr_expiry.getDisplayValue() + ' (One-Time Entry)</p>');
+    template.print('<p style="color:#555;font-size:12px;">Present this QR code along with your Photo ID at the entrance. Digital food coupons activate immediately after check-in.</p>');
+    template.print('</div>');
+})(current, template, email, email_action, event);]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:06:44</sys_created_on>
+        <sys_id>c25556da47891310b925ee2f316d4378</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>render_event_qr</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_script_email_c25556da47891310b925ee2f316d4378</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 02:59:58</sys_updated_on>
+    </sys_script_email>
+</record_update>

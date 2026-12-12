@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="3b03dd140bb84095821c3252cf4b8354" label="Event" name="x_2347303_konnec_0_event" type="collection">
+        <element display="true" label="Event name" mandatory="true" max_length="100" name="event_name" type="string"/>
+        <element label="Venue" max_length="150" name="venue" type="string"/>
+        <element label="Start date" max_length="40" name="start_date" type="glide_date_time"/>
+        <element label="End date" max_length="40" name="end_date" type="glide_date_time"/>
+        <element label="Max capacity" max_length="0" name="max_capacity" type="integer"/>
+        <element default="true" label="Active" max_length="0" name="active" type="boolean"/>
+        <element label="Meal types" max_length="100" name="meal_types" type="glide_list"/>
+    </element>
+</database>

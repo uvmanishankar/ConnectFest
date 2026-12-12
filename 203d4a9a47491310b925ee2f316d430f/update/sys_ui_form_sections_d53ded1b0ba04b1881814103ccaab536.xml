@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="d53ded1b0ba04b1881814103ccaab536" sys_domain="global" table="x_2347303_konnec_0_food_coupon" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:40</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>08fe9b73ca0344c086e710df485ad62d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2347303_konnec_0_food_coupon" name="x_2347303_konnec_0_food_coupon" sys_domain="global" view="Default view">d53ded1b0ba04b1881814103ccaab536</sys_ui_form>
+            <sys_ui_section caption="Food Coupon" display_value="Food Coupon" name="x_2347303_konnec_0_food_coupon" sys_domain="global" view="Default view">1434d069f12448f8ab90ffc96f31d300</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:40</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2347303_konnec_0_food_coupon</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:40</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d53ded1b0ba04b1881814103ccaab536</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2347303_konnec_0_food_coupon</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+            <sys_update_name>sys_ui_form_sections_d53ded1b0ba04b1881814103ccaab536</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:40</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

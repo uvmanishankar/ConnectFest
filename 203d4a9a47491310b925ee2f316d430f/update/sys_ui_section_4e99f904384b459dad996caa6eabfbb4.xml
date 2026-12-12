@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Scan Audit Log" section_id="4e99f904384b459dad996caa6eabfbb4" sys_domain="global" table="x_2347303_konnec_0_scan_log" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>7f29f2d9ec5b478d927963f358181706</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>registration</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>046c9f70d5464df19ac785235177ef90</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>scanned_by</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>783653de2c8c463ba2c3994f299e6e29</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>scan_time</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>27b18a1fd20e47f3a9399cdc5a118743</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>7a72524c4df14d0298494f503009b3f7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>scan_type</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>b22e1e1fd4804993bf1aa7d622bd4265</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>result</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>897acf6c8fb54cd9b9dd3d95c3a4c931</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_id>deda7aecbeb942ae987287f45df4f92e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Scan Audit Log" display_value="Scan Audit Log" name="x_2347303_konnec_0_scan_log" sys_domain="global" view="Default view">4e99f904384b459dad996caa6eabfbb4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Scan Audit Log</caption>
+            <header>false</header>
+            <name>x_2347303_konnec_0_scan_log</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4e99f904384b459dad996caa6eabfbb4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2347303_konnec_0_scan_log</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+            <sys_update_name>sys_ui_section_4e99f904384b459dad996caa6eabfbb4</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:41</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

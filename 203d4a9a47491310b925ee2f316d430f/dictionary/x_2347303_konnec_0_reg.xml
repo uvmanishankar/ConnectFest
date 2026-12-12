@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="512ebce273a148fda6ec8849b159c28d" label="Registration" name="x_2347303_konnec_0_reg" type="collection">
+        <element label="QR expiry" max_length="40" name="qr_expiry" type="glide_date_time"/>
+        <element label="Event" mandatory="true" max_length="32" name="event" reference="x_2347303_konnec_0_event" reference_cascade_rule="none" type="reference"/>
+        <element label="Photo ID" max_length="40" name="photo_id" type="image"/>
+        <element label="QR token" max_length="64" name="qr_token" type="string"/>
+        <element label="Photo ID URL" max_length="255" name="photo_id_url" type="string"/>
+        <element label="Email" mandatory="true" max_length="100" name="email" type="string"/>
+        <element choice="3" default="active" label="QR status" max_length="40" name="qr_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Revoked" sequence="4" value="revoked"/>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Expired" sequence="3" value="expired"/>
+                <element inactive_on_update="false" label="Used" sequence="2" value="used"/>
+            </choice>
+        </element>
+        <element label="Checked in by" max_length="32" name="checked_in_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element display="true" label="Full name" mandatory="true" max_length="100" name="full_name" type="string"/>
+        <element label="Phone" max_length="20" name="phone" type="string"/>
+        <element label="Checked in at" max_length="40" name="checked_in_at" type="glide_date_time"/>
+        <index name="index">
+            <element name="checked_in_by"/>
+        </index>
+        <index name="index2">
+            <element name="event"/>
+        </index>
+        <index name="index3" unique="true">
+            <element name="qr_token"/>
+        </index>
+    </element>
+</database>

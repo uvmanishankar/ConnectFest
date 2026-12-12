@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2347303_konnec_0.EventOTPUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Hashed OTP + IP Rate Limiting</description>
+        <mobile_callable>false</mobile_callable>
+        <name>EventOTPUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EventOTPUtil = Class.create();
+EventOTPUtil.prototype = {
+    OTP_TABLE: 'x_2347303_konnec_0_otp_log',
+    OTP_TTL_SECONDS: 300,
+    MAX_ATTEMPTS: 3,
+    MAX_OTPS_PER_EMAIL: 3,
+    MAX_OTPS_PER_IP: 10,
+    RATE_WINDOW_MINUTES: 15,
+
+    initialize: function () {},
+
+    _normalizeEmail: function (email) {
+        return (email === null || email === undefined ? '' : String(email)).toLowerCase().trim();
+    },
+
+    _isValidEmail: function (email) {
+        if (!email || email.length > 254) return false;
+        if (email.indexOf(' ') !== -1) return false;
+        var at = email.indexOf('@');
+        if (at < 1) return false;
+        if (email.indexOf('@', at + 1) !== -1) return false;
+        var domain = email.substring(at + 1);
+        var dot = domain.lastIndexOf('.');
+        if (dot < 1) return false;
+        if (domain.length - dot < 3) return false;
+        if (domain.indexOf('..') !== -1) return false;
+        return true;
+    },
+
+    _hashOTP: function (email, otp) {
+        var digest = new GlideDigest();
+        return digest.getSHA256Hex(this._normalizeEmail(email) + ':' + otp);
+    },
+
+    _countSince: function (field, value, minutes) {
+        var ga = new GlideAggregate(this.OTP_TABLE);
+        ga.addQuery(field, value);
+        ga.addQuery('sys_created_on', '>=', gs.minutesAgoStart(minutes));
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) return parseInt(ga.getAggregate('COUNT'), 10) || 0;
+        return 0;
+    },
+
+    _clientIP: function () {
+        try {
+            return gs.getSession().getClientIP() || '';
+        } catch (e) {
+            return '';
+        }
+    },
+
+    /**
+     * Creates a new OTP, invalidates every older unverified OTP for the email,
+     * and fires the send_otp event. Returns sent_at (epoch ms) so the UI can
+     * tell the user exactly which email holds the valid code.
+     */
+    generateOTP: function (email) {
+        email = this._normalizeEmail(email);
+
+        if (!this._isValidEmail(email)) {
+            return { success: false, msg: 'Please enter a valid email address.' };
+        }
+
+        var clientIP = this._clientIP();
+
+        if (this._countSince('email', email, this.RATE_WINDOW_MINUTES) >= this.MAX_OTPS_PER_EMAIL) {
+            return { success: false, msg: 'Too many verification codes requested. Please wait 15 minutes and try again.' };
+        }
+
+        if (clientIP && this._countSince('request_ip', clientIP, this.RATE_WINDOW_MINUTES) >= this.MAX_OTPS_PER_IP) {
+            return { success: false, msg: 'Too many requests from this network. Please try again later.' };
+        }
+
+        // Invalidate every older, unverified code for this email
+        var now = new GlideDateTime();
+        var oldGr = new GlideRecord(this.OTP_TABLE);
+        oldGr.addQuery('email', email);
+        oldGr.addQuery('is_verified', false);
+        oldGr.query();
+        while (oldGr.next()) {
+            oldGr.setValue('attempts', this.MAX_ATTEMPTS);
+            oldGr.setValue('expires_at', now);
+            oldGr.update();
+        }
+
+        var otp = String(Math.floor(100000 + Math.random() * 900000));
+        var exp = new GlideDateTime();
+        exp.addSeconds(this.OTP_TTL_SECONDS);
+
+        var gr = new GlideRecord(this.OTP_TABLE);
+        gr.initialize();
+        gr.setValue('email', email);
+        gr.setValue('otp_hash', this._hashOTP(email, otp));
+        gr.setValue('expires_at', exp);
+        gr.setValue('is_verified', false);
+        gr.setValue('attempts', 0);
+        gr.setValue('request_ip', clientIP || 'unknown');
+        gr.insert();
+
+        gs.eventQueue('x_2347303_konnec_0.send_otp', gr, email, otp);
+
+        return {
+            success: true,
+            msg: 'Verification code sent.',
+            sent_at: new GlideDateTime().getNumericValue(),
+            ttl: this.OTP_TTL_SECONDS
+        };
+    },
+
+    verifyOTP: function (email, enteredOtp) {
+        email = this._normalizeEmail(email);
+        var code = (enteredOtp === null || enteredOtp === undefined ? '' : String(enteredOtp)).trim();
+
+        if (!/^\d{6}$/.test(code)) {
+            return { valid: false, msg: 'Enter the 6-digit code from your email.' };
+        }
+
+        var gr = new GlideRecord(this.OTP_TABLE);
+        gr.addQuery('email', email);
+        gr.addQuery('is_verified', false);
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(1);
+        gr.query();
+
+        if (!gr.next()) {
+            return { valid: false, msg: 'No active code found. Please request a new one.' };
+        }
+
+        var enteredHash = this._hashOTP(email, code);
+        var attempts = parseInt(gr.getValue('attempts'), 10) || 0;
+        var now = new GlideDateTime();
+        var exp = new GlideDateTime(gr.getValue('expires_at'));
+
+        if (attempts >= this.MAX_ATTEMPTS) {
+            return { valid: false, msg: 'Too many incorrect attempts. Please request a new code.' };
+        }
+        if (now.after(exp)) {
+            return { valid: false, msg: 'This code has expired. Please request a new code.' };
+        }
+
+        if (gr.getValue('otp_hash') === enteredHash) {
+            gr.setValue('is_verified', true);
+            gr.update();
+            return { valid: true, msg: 'Email verified.' };
+        }
+
+        // Did they type a code from an OLDER email? Tell them clearly and don't burn an attempt.
+        var older = new GlideRecord(this.OTP_TABLE);
+        older.addQuery('email', email);
+        older.addQuery('otp_hash', enteredHash);
+        older.addQuery('sys_id', '!=', gr.getUniqueValue());
+        older.setLimit(1);
+        older.query();
+        if (older.hasNext()) {
+            return {
+                valid: false,
+                stale: true,
+                msg: 'That code is from an earlier email and is no longer valid. Use the code from the most recent email.'
+            };
+        }
+
+        gr.setValue('attempts', attempts + 1);
+        gr.update();
+
+        var left = this.MAX_ATTEMPTS - (attempts + 1);
+        return {
+            valid: false,
+            msg: left > 0
+                ? 'Incorrect code. ' + left + (left === 1 ? ' attempt' : ' attempts') + ' left.'
+                : 'Incorrect code. No attempts left. Please request a new code.'
+        };
+    },
+
+    hasVerifiedOtp: function (email, maxAgeMinutes) {
+        email = this._normalizeEmail(email);
+        if (!email) return false;
+
+        var minutes = parseInt(maxAgeMinutes, 10);
+        if (isNaN(minutes) || minutes <= 0) minutes = 30;
+
+        var gr = new GlideRecord(this.OTP_TABLE);
+        gr.addQuery('email', email);
+        gr.addQuery('is_verified', true);
+        gr.addQuery('sys_created_on', '>=', gs.minutesAgoStart(minutes));
+        gr.setLimit(1);
+        gr.query();
+        return gr.hasNext();
+    },
+
+    type: 'EventOTPUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:49:11</sys_created_on>
+        <sys_id>3b2f965e47c91310b925ee2f316d434b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>EventOTPUtil</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_script_include_3b2f965e47c91310b925ee2f316d434b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 10:52:21</sys_updated_on>
+    </sys_script_include>
+</record_update>

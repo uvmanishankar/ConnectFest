@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="11af8556afb14cb3b56d7e5ae9b56d19" sys_domain="global" table="x_2347303_konnec_0_otp_log" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:40</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>38ae8fc77ae24fa199848a9742b84981</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2347303_konnec_0_otp_log" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">11af8556afb14cb3b56d7e5ae9b56d19</sys_ui_form>
+            <sys_ui_section caption="OTP Verification" display_value="OTP Verification" name="x_2347303_konnec_0_otp_log" sys_domain="global" view="Default view">8b494eea4b79434b8542d85cf2f9638d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:40</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2347303_konnec_0_otp_log</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 12:39:40</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>11af8556afb14cb3b56d7e5ae9b56d19</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2347303_konnec_0_otp_log</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+            <sys_update_name>sys_ui_form_sections_11af8556afb14cb3b56d7e5ae9b56d19</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 12:39:40</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

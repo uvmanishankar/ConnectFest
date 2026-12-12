@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>render_food_coupon_qr</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+    var code = current.getValue('coupon_code');
+    if (!code) return;
+
+    var meal = current.meal_type.getDisplayValue() || current.getValue('meal_type') || 'Meal';
+    var qrUrl = 'https://quickchart.io/qr?size=220&text=' + encodeURIComponent(code);
+
+    template.print('<div style="margin:18px 0;padding:16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;text-align:center;">');
+    template.print('<div style="font-size:15px;font-weight:bold;color:#0f2942;margin-bottom:10px;">' + meal + ' Coupon QR Code</div>');
+    template.print('<img src="' + qrUrl + '" alt="Food Coupon QR Code" width="220" height="220" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#ffffff;" />');
+    template.print('<div style="font-size:13px;font-weight:bold;color:#1e293b;margin-top:8px;">Coupon Code: ' + code + '</div>');
+    template.print('<div style="font-size:12px;color:#64748b;margin-top:4px;">Present this QR code at the catering counter to redeem.</div>');
+    template.print('</div>');
+})(current, template, email, email_action, event);]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 09:09:31</sys_created_on>
+        <sys_id>d9c86a6647851310b925ee2f316d439a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>render_food_coupon_qr</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_script_email_d9c86a6647851310b925ee2f316d439a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 09:09:31</sys_updated_on>
+    </sys_script_email>
+</record_update>

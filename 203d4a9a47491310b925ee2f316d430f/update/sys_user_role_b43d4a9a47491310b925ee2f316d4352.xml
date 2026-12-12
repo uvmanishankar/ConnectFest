@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>On-site staff authorized to scan QR passes, view attendee Photo IDs, confirm check-in, and redeem meal coupons.</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>nuQAGzI7c3emXH6yLQsTyc5r99UoTE8bNtVJfjub2Bo=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_2347303_konnec_0.coordinator</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>coordinator</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 12:29:28</sys_created_on>
+        <sys_id>b43d4a9a47491310b925ee2f316d4352</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2347303_konnec_0.coordinator</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_user_role_b43d4a9a47491310b925ee2f316d4352</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 12:29:28</sys_updated_on>
+    </sys_user_role>
+</record_update>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_dependency_js_include">
+    <m2m_sp_dependency_js_include action="INSERT_OR_UPDATE">
+        <order>100</order>
+        <sp_dependency display_value="html5-qrcode">62d1e692470d1310b925ee2f316d4300</sp_dependency>
+        <sp_js_include display_value="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js">0002ea92470d1310b925ee2f316d438a</sp_js_include>
+        <sys_class_name>m2m_sp_dependency_js_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:02:47</sys_created_on>
+        <sys_id>7b82ead2470d1310b925ee2f316d43d3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>html5-qrcode.https://unpkg.com/html5-qrcode</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>m2m_sp_dependency_js_include_7b82ead2470d1310b925ee2f316d43d3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:02:47</sys_updated_on>
+    </m2m_sp_dependency_js_include>
+</record_update>
