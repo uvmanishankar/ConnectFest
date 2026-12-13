@@ -1,0 +1,1149 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval, $timeout, $window) {
+    var c = this;
+    c.selectedEventId = c.data.selectedEventId || '';
+    c.refreshing = false;
+
+    var chartInstance = null;
+    var pollTimer = null;
+
+    function renderHourlyChart() {
+        var canvas = document.getElementById('kf-hourly-chart');
+        if (!canvas || typeof $window.Chart === 'undefined' || !c.data.hourly) return;
+
+        var labels = c.data.hourly.labels || [];
+        var entryCounts = c.data.hourly.entry || [];
+        var foodCounts = c.data.hourly.food || [];
+
+        if (chartInstance) {
+            chartInstance.data.labels = labels;
+            chartInstance.data.datasets[0].data = entryCounts;
+            chartInstance.data.datasets[1].data = foodCounts;
+            chartInstance.update('none');
+            return;
+        }
+
+        chartInstance = new $window.Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Entry Scans',
+                        data: entryCounts,
+                        backgroundColor: '#032d42',
+                        borderRadius: 4,
+                        barPercentage: 0.78,
+                        categoryPercentage: 0.68
+                    },
+                    {
+                        label: 'Food Scans',
+                        data: foodCounts,
+                        backgroundColor: '#62d84e',
+                        borderRadius: 4,
+                        barPercentage: 0.78,
+                        categoryPercentage: 0.68
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#5b6b75', font: { family: 'Lato', size: 11 } }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0, color: '#5b6b75', font: { family: 'Lato', size: 11 } },
+                        grid: { color: '#e2e8f0', borderDash: [3, 3] }
+                    }
+                }
+            }
+        });
+    }
+
+    function fetchDashboard() {
+        if (!c.selectedEventId || c.data.unauthorized) return;
+        c.refreshing = true;
+        c.server.get({
+            action: 'refresh',
+            event_id: c.selectedEventId
+        }).then(function(res) {
+            c.refreshing = false;
+            if (res && res.data) {
+                c.data = res.data;
+                c.selectedEventId = res.data.selectedEventId;
+                $timeout(renderHourlyChart, 0);
+            }
+        }, function() {
+            c.refreshing = false;
+        });
+    }
+
+    c.onEventChange = function() {
+        fetchDashboard();
+    };
+
+    $timeout(renderHourlyChart, 100);
+
+    // Auto-refresh every 15 seconds
+    pollTimer = $interval(fetchDashboard, 15000);
+
+    $scope.$on('$destroy', function() {
+        if (pollTimer) $interval.cancel(pollTimer);
+        if (chartInstance) {
+            chartInstance.destroy();
+            chartInstance = null;
+        }
+    });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$sn-navy: #032d42;&#13;
+$sn-navy-2: #0b4a6b;&#13;
+$sn-wasabi: #62d84e;&#13;
+$sn-teal: #1f8476;&#13;
+$sn-teal-bg: #e6f4f1;&#13;
+$sn-surface: #f4f7f9;&#13;
+$sn-border: #d5dde3;&#13;
+$sn-text: #1b2a32;&#13;
+$sn-muted: #5b6b75;&#13;
+$sn-ok: #2e7d32;&#13;
+$sn-ok-bg: #e8f5e9;&#13;
+$sn-bad: #c62828;&#13;
+$sn-bad-bg: #fdecea;&#13;
+$sn-warn: #d97706;&#13;
+$sn-warn-bg: #fef3c7;&#13;
+$sn-font: 'Lato', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;&#13;
+&#13;
+.kf-dash {&#13;
+  font-family: $sn-font;&#13;
+  color: $sn-text;&#13;
+  background: $sn-surface;&#13;
+  min-height: calc(100vh - 60px);&#13;
+  border-radius: 12px;&#13;
+  overflow: hidden;&#13;
+  border: 1px solid $sn-border;&#13;
+  box-shadow: 0 4px 16px rgba(3, 45, 66, 0.08);&#13;
+  margin: 16px auto;&#13;
+  max-width: 1240px;&#13;
+  -webkit-font-smoothing: antialiased;&#13;
+}&#13;
+&#13;
+.kf-dash h1,&#13;
+.kf-dash h2,&#13;
+.kf-dash select,&#13;
+.kf-dash table {&#13;
+  font-family: $sn-font;&#13;
+}&#13;
+&#13;
+.kf-dash-denied {&#13;
+  padding: 48px 24px;&#13;
+  text-align: center;&#13;
+  background: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-dash-denied h2 {&#13;
+  color: $sn-navy;&#13;
+  font-weight: 900;&#13;
+  margin: 0 0 8px;&#13;
+}&#13;
+&#13;
+/* Header */&#13;
+.kf-dash-head {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 14px;&#13;
+  background: linear-gradient(135deg, $sn-navy 0%, $sn-navy-2 100%);&#13;
+  color: #ffffff;&#13;
+  padding: 16px 24px;&#13;
+  border-bottom: 4px solid $sn-wasabi;&#13;
+}&#13;
+&#13;
+.kf-dash-brand {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+}&#13;
+&#13;
+.kf-dash-mark {&#13;
+  width: 36px;&#13;
+  height: 36px;&#13;
+  border-radius: 8px;&#13;
+  background: $sn-wasabi;&#13;
+  color: $sn-navy;&#13;
+  font-weight: 900;&#13;
+  font-size: 20px;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+}&#13;
+&#13;
+.kf-dash-head h1 {&#13;
+  margin: 0;&#13;
+  font-size: 20px;&#13;
+  font-weight: 700;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-dash-controls {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 10px;&#13;
+}&#13;
+&#13;
+.kf-dash-select {&#13;
+  background: rgba(255, 255, 255, 0.1);&#13;
+  color: #ffffff;&#13;
+  border: 1px solid rgba(255, 255, 255, 0.28);&#13;
+  border-radius: 6px;&#13;
+  padding: 7px 12px;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  min-width: 150px;&#13;
+}&#13;
+&#13;
+.kf-dash-select option {&#13;
+  color: $sn-text;&#13;
+  background: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-live-pill {&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  gap: 7px;&#13;
+  padding: 6px 12px;&#13;
+  border-radius: 6px;&#13;
+  background: rgba(98, 216, 78, 0.14);&#13;
+  border: 1px solid rgba(98, 216, 78, 0.45);&#13;
+  color: $sn-wasabi;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kf-live-dot {&#13;
+  width: 8px;&#13;
+  height: 8px;&#13;
+  border-radius: 50%;&#13;
+  background: $sn-wasabi;&#13;
+  animation: kf-dash-pulse 1.6s infinite;&#13;
+}&#13;
+&#13;
+.kf-live-pill.is-syncing .kf-live-dot {&#13;
+  opacity: 0.4;&#13;
+}&#13;
+&#13;
+@keyframes kf-dash-pulse {&#13;
+  0% { box-shadow: 0 0 0 0 rgba(98, 216, 78, 0.7); }&#13;
+  70% { box-shadow: 0 0 0 7px rgba(98, 216, 78, 0); }&#13;
+  100% { box-shadow: 0 0 0 0 rgba(98, 216, 78, 0); }&#13;
+}&#13;
+&#13;
+.kf-head-btn {&#13;
+  display: inline-block;&#13;
+  padding: 7px 14px;&#13;
+  border-radius: 6px;&#13;
+  border: 1px solid rgba(255, 255, 255, 0.35);&#13;
+  background: rgba(255, 255, 255, 0.08);&#13;
+  color: #ffffff !important;&#13;
+  text-decoration: none !important;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kf-head-btn:hover {&#13;
+  background: rgba(255, 255, 255, 0.18);&#13;
+}&#13;
+&#13;
+/* Body &amp; Breadcrumb */&#13;
+.kf-dash-body {&#13;
+  padding: 18px 24px 28px;&#13;
+}&#13;
+&#13;
+.kf-crumb {&#13;
+  font-size: 13px;&#13;
+  margin-bottom: 16px;&#13;
+  color: $sn-muted;&#13;
+}&#13;
+&#13;
+.kf-crumb a,&#13;
+.kf-crumb-ev {&#13;
+  color: $sn-teal;&#13;
+  font-weight: 700;&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+.kf-crumb-sep {&#13;
+  margin: 0 6px;&#13;
+  color: #94a3b8;&#13;
+}&#13;
+&#13;
+.kf-crumb-cur {&#13;
+  color: $sn-text;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+/* KPI Grid */&#13;
+.kf-kpi-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, 1fr);&#13;
+  gap: 16px;&#13;
+  margin-bottom: 18px;&#13;
+}&#13;
+&#13;
+.kf-kpi-card {&#13;
+  background: #ffffff;&#13;
+  border: 1px solid $sn-border;&#13;
+  border-radius: 10px;&#13;
+  padding: 16px 18px;&#13;
+  box-shadow: 0 1px 4px rgba(3, 45, 66, 0.04);&#13;
+}&#13;
+&#13;
+.kf-kpi-top {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+&#13;
+.kf-kpi-label {&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-muted;&#13;
+}&#13;
+&#13;
+.kf-kpi-icon {&#13;
+  width: 24px;&#13;
+  height: 24px;&#13;
+  border-radius: 6px;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 13px;&#13;
+  font-weight: 900;&#13;
+}&#13;
+&#13;
+.kf-kpi-icon-ok { background: $sn-ok-bg; color: $sn-ok; }&#13;
+.kf-kpi-icon-teal { background: $sn-teal-bg; color: $sn-teal; }&#13;
+.kf-kpi-icon-bad { background: $sn-bad-bg; color: $sn-bad; }&#13;
+&#13;
+.kf-kpi-val-row {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: baseline;&#13;
+}&#13;
+&#13;
+.kf-kpi-val {&#13;
+  font-size: 24px;&#13;
+  font-weight: 900;&#13;
+  color: $sn-navy;&#13;
+  line-height: 1.2;&#13;
+}&#13;
+&#13;
+.kf-kpi-val-bad {&#13;
+  color: $sn-bad;&#13;
+}&#13;
+&#13;
+.kf-kpi-cap,&#13;
+.kf-kpi-inline-pct {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-navy;&#13;
+}&#13;
+&#13;
+.kf-kpi-pct {&#13;
+  font-size: 12px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-navy;&#13;
+}&#13;
+&#13;
+.kf-kpi-sub {&#13;
+  margin-top: 8px;&#13;
+  font-size: 12px;&#13;
+  color: $sn-muted;&#13;
+}&#13;
+&#13;
+/* Progress Bars */&#13;
+.kf-bar-track {&#13;
+  width: 100%;&#13;
+  height: 10px;&#13;
+  border-radius: 999px;&#13;
+  background: #e5ecef;&#13;
+  overflow: hidden;&#13;
+  margin-top: 8px;&#13;
+}&#13;
+&#13;
+.kf-bar-track-sm {&#13;
+  height: 6px;&#13;
+}&#13;
+&#13;
+.kf-bar-fill {&#13;
+  height: 100%;&#13;
+  border-radius: 999px;&#13;
+  transition: width 0.3s ease;&#13;
+}&#13;
+&#13;
+.kf-bar-navy { background: $sn-navy; }&#13;
+.kf-bar-teal { background: $sn-teal; }&#13;
+&#13;
+/* 2-Column Panels */&#13;
+.kf-row-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: 1fr 1fr;&#13;
+  gap: 16px;&#13;
+  margin-bottom: 18px;&#13;
+}&#13;
+&#13;
+.kf-panel {&#13;
+  background: #ffffff;&#13;
+  border: 1px solid $sn-border;&#13;
+  border-radius: 10px;&#13;
+  padding: 18px 20px;&#13;
+  box-shadow: 0 1px 4px rgba(3, 45, 66, 0.04);&#13;
+}&#13;
+&#13;
+.kf-panel-head {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  margin-bottom: 14px;&#13;
+}&#13;
+&#13;
+.kf-panel-head h2 {&#13;
+  margin: 0;&#13;
+  font-size: 16px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-navy;&#13;
+}&#13;
+&#13;
+.kf-legend {&#13;
+  display: flex;&#13;
+  gap: 12px;&#13;
+  font-size: 12px;&#13;
+  color: $sn-muted;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kf-legend-item {&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  gap: 5px;&#13;
+}&#13;
+&#13;
+.kf-swatch {&#13;
+  width: 10px;&#13;
+  height: 10px;&#13;
+  border-radius: 2px;&#13;
+  display: inline-block;&#13;
+}&#13;
+&#13;
+.kf-swatch-navy { background: $sn-navy; }&#13;
+.kf-swatch-green { background: $sn-wasabi; }&#13;
+&#13;
+.kf-chart-wrap {&#13;
+  position: relative;&#13;
+  height: 210px;&#13;
+  width: 100%;&#13;
+}&#13;
+&#13;
+/* Meals Redeemed */&#13;
+.kf-meal-row {&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+&#13;
+.kf-meal-row:last-child {&#13;
+  margin-bottom: 0;&#13;
+}&#13;
+&#13;
+.kf-meal-meta {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+.kf-meal-name {&#13;
+  font-weight: 700;&#13;
+  color: $sn-text;&#13;
+}&#13;
+&#13;
+.kf-meal-stat {&#13;
+  color: $sn-muted;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+/* Top Rejection Reasons */&#13;
+.kf-rej-list {&#13;
+  list-style: none;&#13;
+  margin: 0;&#13;
+  padding: 0;&#13;
+}&#13;
+&#13;
+.kf-rej-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+  padding: 12px 0;&#13;
+  border-bottom: 1px solid #eef2f5;&#13;
+}&#13;
+&#13;
+.kf-rej-row:last-child {&#13;
+  border-bottom: 0;&#13;
+}&#13;
+&#13;
+.kf-rej-rank {&#13;
+  width: 16px;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-muted;&#13;
+}&#13;
+&#13;
+.kf-rej-badge {&#13;
+  width: 28px;&#13;
+  height: 28px;&#13;
+  border-radius: 6px;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 13px;&#13;
+  font-weight: 900;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.kf-rej-badge-bad { background: $sn-bad-bg; color: $sn-bad; }&#13;
+.kf-rej-badge-warn { background: $sn-warn-bg; color: $sn-warn; }&#13;
+&#13;
+.kf-rej-info {&#13;
+  flex: 1;&#13;
+  min-width: 0;&#13;
+}&#13;
+&#13;
+.kf-rej-title {&#13;
+  display: block;&#13;
+  font-size: 14px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-text;&#13;
+}&#13;
+&#13;
+.kf-rej-sub {&#13;
+  display: block;&#13;
+  font-size: 12px;&#13;
+  color: $sn-muted;&#13;
+}&#13;
+&#13;
+.kf-rej-count {&#13;
+  font-size: 14px;&#13;
+  font-weight: 900;&#13;
+  color: $sn-navy;&#13;
+  min-width: 22px;&#13;
+  text-align: right;&#13;
+}&#13;
+&#13;
+.kf-rej-bar-track {&#13;
+  width: 110px;&#13;
+  height: 8px;&#13;
+  border-radius: 999px;&#13;
+  background: #e5ecef;&#13;
+  overflow: hidden;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.kf-rej-bar-fill {&#13;
+  height: 100%;&#13;
+  border-radius: 999px;&#13;
+}&#13;
+&#13;
+.kf-rej-bar-bad { background: #ef5350; }&#13;
+.kf-rej-bar-warn { background: #f5b935; }&#13;
+&#13;
+/* Recent Gate Scans Table */&#13;
+.kf-table-wrap {&#13;
+  overflow-x: auto;&#13;
+}&#13;
+&#13;
+.kf-table {&#13;
+  width: 100%;&#13;
+  border-collapse: collapse;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.kf-table th {&#13;
+  text-align: left;&#13;
+  padding: 9px 10px;&#13;
+  background: #f1f5f8;&#13;
+  color: $sn-navy;&#13;
+  font-weight: 700;&#13;
+  font-size: 12px;&#13;
+  border-bottom: 1px solid $sn-border;&#13;
+}&#13;
+&#13;
+.kf-table td {&#13;
+  padding: 9px 10px;&#13;
+  border-bottom: 1px solid #eef2f5;&#13;
+  vertical-align: middle;&#13;
+}&#13;
+&#13;
+.kf-table tr:last-child td {&#13;
+  border-bottom: 0;&#13;
+}&#13;
+&#13;
+.kf-td-time {&#13;
+  color: $sn-muted;&#13;
+  font-variant-numeric: tabular-nums;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.kf-td-name {&#13;
+  font-weight: 700;&#13;
+  color: $sn-text;&#13;
+}&#13;
+&#13;
+.kf-type-tag {&#13;
+  display: inline-block;&#13;
+  padding: 2px 8px;&#13;
+  border-radius: 4px;&#13;
+  font-size: 11px;&#13;
+  font-weight: 700;&#13;
+  color: #ffffff;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.kf-type-entry { background: $sn-teal; }&#13;
+.kf-type-food { background: $sn-navy; }&#13;
+&#13;
+.kf-res-pill {&#13;
+  display: inline-block;&#13;
+  padding: 3px 10px;&#13;
+  border-radius: 999px;&#13;
+  font-size: 11px;&#13;
+  font-weight: 700;&#13;
+  color: #ffffff;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.kf-res-ok { background: #388e3c; }&#13;
+.kf-res-bad { background: #d32f2f; }&#13;
+&#13;
+.kf-empty,&#13;
+.kf-empty-inline {&#13;
+  text-align: center;&#13;
+  color: $sn-muted;&#13;
+  padding: 24px 12px;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+/* Responsive */&#13;
+@media (max-width: 992px) {&#13;
+  .kf-kpi-grid { grid-template-columns: repeat(2, 1fr); }&#13;
+  .kf-row-grid { grid-template-columns: 1fr; }&#13;
+}&#13;
+&#13;
+@media (max-width: 560px) {&#13;
+  .kf-kpi-grid { grid-template-columns: 1fr; }&#13;
+  .kf-dash-head { padding: 14px 16px; }&#13;
+  .kf-dash-body { padding: 14px 16px 22px; }&#13;
+  .kf-rej-bar-track { width: 64px; }&#13;
+}&#13;
+.kf-brand {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+}&#13;
+&#13;
+.kf-brand-icon {&#13;
+  flex: 0 0 34px;&#13;
+  width: 34px;&#13;
+  height: 36px;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.kf-brand-text {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 10px;&#13;
+  line-height: 1;&#13;
+}&#13;
+&#13;
+.kf-brand-title {&#13;
+  font-family: 'Lato', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;&#13;
+  font-size: 22px;&#13;
+  font-weight: 900;&#13;
+  letter-spacing: -0.2px;&#13;
+  color: #ffffff;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.kf-brand-sub {&#13;
+  padding-left: 10px;&#13;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);&#13;
+  font-family: 'Lato', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;&#13;
+  font-size: 14px;&#13;
+  font-weight: 700;&#13;
+  color: #c9dbe5;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>konnectfest_live_dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+    if (!document.getElementById('kf-font-lato')) {
+        var l = document.createElement('link');
+        l.id = 'kf-font-lato';
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap';
+        document.head.appendChild(l);
+    }
+}]]></link>
+        <name>KonnectFest Live Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var EVENT_TABLE = 'x_2347303_konnec_0_event';
+    var REG_TABLE = 'x_2347303_konnec_0_reg';
+    var COUPON_TABLE = 'x_2347303_konnec_0_food_coupon';
+    var SCAN_TABLE = 'x_2347303_konnec_0_scan_log';
+
+    var isAdmin = gs.hasRole('admin') || gs.hasRole('x_2347303_konnec_0.admin');
+    var isCoord = gs.hasRole('x_2347303_konnec_0.coordinator');
+    if (!isAdmin && !isCoord) {
+        data.unauthorized = true;
+        return;
+    }
+    data.unauthorized = false;
+
+    // 1. Load accessible active events
+    data.events = [];
+    var evGr = new GlideRecord(EVENT_TABLE);
+    evGr.addQuery('active', true);
+    evGr.orderByDesc('start_date');
+    evGr.query();
+    while (evGr.next()) {
+        if (!isAdmin && evGr.isValidField('coordinators')) {
+            var assigned = String(evGr.getValue('coordinators') || '');
+            if (assigned && assigned.indexOf(gs.getUserID()) === -1) continue;
+        }
+        data.events.push({
+            sys_id: evGr.getUniqueValue(),
+            name: evGr.getValue('event_name') || evGr.getDisplayValue()
+        });
+    }
+
+    var selectedId = (input && input.event_id) ? String(input.event_id) : '';
+    if (!selectedId && data.events.length) {
+        selectedId = data.events[0].sys_id;
+    }
+    data.selectedEventId = selectedId;
+
+    data.kpi = {
+        registered: 0, capacity: 0, fillPct: 0, seatsRemaining: 0,
+        checkedIn: 0, checkinPct: 0,
+        mealsRedeemed: 0, mealRedemptionPct: 0,
+        rejectedScans: 0, rejectionRatePct: 0
+    };
+    data.hourly = { labels: [], entry: [], food: [] };
+    data.mealsByType = [];
+    data.rejections = [];
+    data.recentScans = [];
+
+    if (!selectedId) return;
+
+    // 2. Selected event metadata
+    var ev = new GlideRecord(EVENT_TABLE);
+    if (!ev.get(selectedId)) return;
+    data.eventName = ev.getValue('event_name') || ev.getDisplayValue();
+    var cap = ev.isValidField('capacity') ? (parseInt(ev.getValue('capacity'), 10) || 0) : 0;
+
+    // 3. Registered vs Checked-In (GlideAggregate)
+    var regAgg = new GlideAggregate(REG_TABLE);
+    regAgg.addQuery('event', selectedId);
+    regAgg.addQuery('qr_status', 'IN', 'active,used');
+    regAgg.addAggregate('COUNT');
+    regAgg.groupBy('qr_status');
+    regAgg.query();
+
+    var activeCnt = 0, usedCnt = 0;
+    while (regAgg.next()) {
+        var st = String(regAgg.getValue('qr_status') || '').toLowerCase();
+        var cnt = parseInt(regAgg.getAggregate('COUNT'), 10) || 0;
+        if (st === 'used') usedCnt += cnt;
+        else activeCnt += cnt;
+    }
+    var totalReg = activeCnt + usedCnt;
+    data.kpi.registered = totalReg;
+    data.kpi.capacity = cap;
+    data.kpi.seatsRemaining = cap > 0 ? Math.max(0, cap - totalReg) : 0;
+    data.kpi.fillPct = cap > 0 ? Math.min(100, Math.round((totalReg / cap) * 100)) : 0;
+    data.kpi.checkedIn = usedCnt;
+    data.kpi.checkinPct = totalReg > 0 ? Math.round((usedCnt / totalReg) * 100) : 0;
+
+    // 4. Meals Redeemed by Type (GlideAggregate)
+    var mealMap = {};
+    var totalCoupons = 0, totalRedeemed = 0;
+    var cpnAgg = new GlideAggregate(COUPON_TABLE);
+    cpnAgg.addQuery('event', selectedId);
+    cpnAgg.addAggregate('COUNT');
+    cpnAgg.groupBy('meal_type');
+    cpnAgg.groupBy('status');
+    cpnAgg.query();
+
+    while (cpnAgg.next()) {
+        var mKey = String(cpnAgg.getValue('meal_type') || 'Meal');
+        var mLabel = cpnAgg.meal_type.getDisplayValue() || mKey;
+        var cSt = String(cpnAgg.getValue('status') || '').toLowerCase();
+        var cCnt = parseInt(cpnAgg.getAggregate('COUNT'), 10) || 0;
+
+        if (!mealMap[mKey]) mealMap[mKey] = { label: mLabel, total: 0, redeemed: 0 };
+        mealMap[mKey].total += cCnt;
+        totalCoupons += cCnt;
+        if (cSt === 'redeemed') {
+            mealMap[mKey].redeemed += cCnt;
+            totalRedeemed += cCnt;
+        }
+    }
+    for (var mk in mealMap) {
+        if (!mealMap.hasOwnProperty(mk)) continue;
+        var mObj = mealMap[mk];
+        mObj.pct = mObj.total > 0 ? Math.round((mObj.redeemed / mObj.total) * 100) : 0;
+        data.mealsByType.push(mObj);
+    }
+    data.kpi.mealsRedeemed = totalRedeemed;
+    data.kpi.mealRedemptionPct = totalCoupons > 0 ? Math.round((totalRedeemed / totalCoupons) * 100) : 0;
+
+    // 5. Scan Log: Hourly Buckets, Rejection Reasons, and Recent Gate Scans
+    var hourBuckets = {};
+    var defaultHours = ['08', '09', '10', '11', '12', '13', '14', '15', '16'];
+    for (var h = 0; h < defaultHours.length; h++) {
+        hourBuckets[defaultHours[h]] = { entry: 0, food: 0 };
+    }
+
+    var rejCounts = {};
+    var totalScans = 0, rejectedTotal = 0;
+
+    var scanGr = new GlideRecord(SCAN_TABLE);
+    scanGr.addQuery('registration.event', selectedId);
+    scanGr.orderByDesc('sys_created_on');
+    scanGr.query();
+
+    var reasonMeta = {
+        'already_used':   { label: 'Already Used',        tone: 'bad',  icon: '!' },
+        'outside_window': { label: 'Outside Meal Window', tone: 'warn', icon: '⏱' },
+        'expired':        { label: 'Expired Pass',        tone: 'warn', icon: '⏱' },
+        'invalid':        { label: 'Invalid Token',       tone: 'bad',  icon: '✕' }
+    };
+
+    while (scanGr.next()) {
+        totalScans++;
+        var sType = String(scanGr.getValue('scan_type') || '').toLowerCase();
+        var sRes = String(scanGr.getValue('result') || '').toLowerCase();
+        var isFood = sType.indexOf('food') !== -1;
+        var isOk = (sRes === 'success');
+
+        // Extract local hour (HH) and HH:mm:ss
+        var dtStr = scanGr.isValidField('scan_time') && scanGr.getDisplayValue('scan_time')
+            ? scanGr.getDisplayValue('scan_time')
+            : scanGr.getDisplayValue('sys_created_on');
+        var timePart = (dtStr && dtStr.indexOf(' ') !== -1) ? dtStr.split(' ')[1] : '00:00:00';
+        var hh = timePart.substring(0, 2);
+
+        if (!hourBuckets[hh]) hourBuckets[hh] = { entry: 0, food: 0 };
+        if (isFood) hourBuckets[hh].food++;
+        else hourBuckets[hh].entry++;
+
+        if (!isOk) {
+            rejectedTotal++;
+            var rKey = sRes || 'invalid';
+            rejCounts[rKey] = (rejCounts[rKey] || 0) + 1;
+        }
+
+        if (data.recentScans.length < 8) {
+            var meta = reasonMeta[sRes] || { label: scanGr.result.getDisplayValue() || 'Rejected' };
+            data.recentScans.push({
+                time: timePart,
+                isFood: isFood,
+                typeLabel: isFood ? 'Food' : 'Entry',
+                attendee: scanGr.registration.full_name.toString() || 'Unknown',
+                ok: isOk,
+                resultLabel: isOk ? (isFood ? 'Redeemed' : 'Checked In') : ('Rejected — ' + meta.label)
+            });
+        }
+    }
+
+    data.kpi.rejectedScans = rejectedTotal;
+    data.kpi.rejectionRatePct = totalScans > 0 ? Math.round((rejectedTotal / totalScans) * 1000) / 10 : 0;
+
+    // Sort hours chronologically
+    var sortedHours = Object.keys(hourBuckets).sort();
+    for (var i = 0; i < sortedHours.length; i++) {
+        var hr = sortedHours[i];
+        data.hourly.labels.push(hr + ':00');
+        data.hourly.entry.push(hourBuckets[hr].entry);
+        data.hourly.food.push(hourBuckets[hr].food);
+    }
+
+    // Build ranked rejection list
+    var rejList = [];
+    for (var rk in rejCounts) {
+        if (!rejCounts.hasOwnProperty(rk)) continue;
+        var rm = reasonMeta[rk] || { label: rk, tone: 'bad', icon: '!' };
+        rejList.push({
+            label: rm.label,
+            tone: rm.tone,
+            icon: rm.icon,
+            count: rejCounts[rk]
+        });
+    }
+    rejList.sort(function(a, b) { return b.count - a.count; });
+    var maxRej = rejList.length ? rejList[0].count : 1;
+    for (var j = 0; j < rejList.length; j++) {
+        rejList[j].barPct = Math.round((rejList[j].count / maxRej) * 100);
+    }
+    data.rejections = rejList;
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 01:20:49</sys_created_on>
+        <sys_id>aad686fa47cd5310b925ee2f316d43a5</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>KonnectFest Live Dashboard</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sp_widget_aad686fa47cd5310b925ee2f316d43a5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 02:04:09</sys_updated_on>
+        <template><![CDATA[<div class="kf-dash">
+  <!-- Access Denied State -->
+  <div class="kf-dash-denied" ng-if="c.data.unauthorized">
+    <h2>Access Restricted</h2>
+    <p>You need the KonnectFest Coordinator or Admin role to view the Live Event Dashboard.</p>
+  </div>
+
+  <div ng-if="!c.data.unauthorized">
+    <!-- Top Header Bar -->
+    <header class="kf-dash-head">
+     <div class="kf-brand">
+  <svg class="kf-brand-icon" viewBox="0 0 38 40" width="34" height="36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="6.5" cy="9.5" r="3.4" fill="#e6edf3" />
+    <circle cx="6.5" cy="30.5" r="3.4" fill="#e6edf3" />
+    <path d="M17.5 6.5 Q11.5 14.5 4.8 18.7 Q3.4 20 4.8 21.3 Q11.5 25.5 17.5 33.5 Q13.8 25.5 12.2 20 Q13.8 14.5 17.5 6.5 Z" fill="#e6edf3" />
+    <rect x="20.5" y="5" width="13.5" height="13.5" rx="3.2" fill="#62d84e" />
+    <rect x="20.5" y="21.5" width="13.5" height="13.5" rx="3.2" fill="#62d84e" />
+  </svg>
+  <div class="kf-brand-text">
+    <span class="kf-brand-title">KonnectFest</span>
+    <span class="kf-brand-sub">Live Event Dashboard</span>
+  </div>
+</div>
+
+
+      <div class="kf-dash-controls">
+        <select class="kf-dash-select"
+                aria-label="Select Event"
+                ng-model="c.selectedEventId"
+                ng-change="c.onEventChange()"
+                ng-options="ev.sys_id as ev.name for ev in c.data.events">
+        </select>
+
+        <span class="kf-live-pill" ng-class="{'is-syncing': c.refreshing}">
+          <span class="kf-live-dot" aria-hidden="true"></span>
+          {{c.refreshing ? 'Syncing…' : 'Live • 15s'}}
+        </span>
+
+        <a href="/sp?id=coordinator_qr_scanner" class="kf-head-btn">Open QR Scanner</a>
+      </div>
+    </header>
+
+    <!-- Main Canvas -->
+    <div class="kf-dash-body">
+      <!-- Breadcrumb -->
+      <nav class="kf-crumb" aria-label="Breadcrumb">
+        <a href="/x_2347303_konnec_0_event_list.do" target="_blank">All Events</a>
+        <span class="kf-crumb-sep">&rsaquo;</span>
+        <span class="kf-crumb-ev">{{c.data.eventName || 'No Active Event'}}</span>
+        <span class="kf-crumb-sep">&rsaquo;</span>
+        <span class="kf-crumb-cur">Live Dashboard</span>
+      </nav>
+
+      <!-- Empty State -->
+      <div class="kf-panel kf-empty" ng-if="!c.data.events || !c.data.events.length">
+        No active events found. Create an active event in the Event table to begin monitoring.
+      </div>
+
+      <div ng-if="c.data.events && c.data.events.length">
+        <!-- Row 1: Four KPI Summary Cards -->
+        <section class="kf-kpi-grid">
+          <!-- KPI 1: Registered -->
+          <div class="kf-kpi-card">
+            <div class="kf-kpi-top">
+              <span class="kf-kpi-label">Registered</span>
+            </div>
+            <div class="kf-kpi-val-row">
+              <span class="kf-kpi-val">
+                {{c.data.kpi.registered}}
+                <span class="kf-kpi-cap" ng-if="c.data.kpi.capacity > 0">/ {{c.data.kpi.capacity}}</span>
+              </span>
+              <span class="kf-kpi-pct" ng-if="c.data.kpi.capacity > 0">{{c.data.kpi.fillPct}}%</span>
+            </div>
+            <div class="kf-bar-track kf-bar-track-sm" ng-if="c.data.kpi.capacity > 0">
+              <div class="kf-bar-fill kf-bar-navy" ng-style="{'width': c.data.kpi.fillPct + '%'}"></div>
+            </div>
+            <div class="kf-kpi-sub">
+              {{c.data.kpi.capacity > 0 ? (c.data.kpi.seatsRemaining + ' seats remaining') : 'Unlimited capacity'}}
+            </div>
+          </div>
+
+          <!-- KPI 2: Checked In -->
+          <div class="kf-kpi-card">
+            <div class="kf-kpi-top">
+              <span class="kf-kpi-label">Checked In</span>
+              <span class="kf-kpi-icon kf-kpi-icon-ok" aria-hidden="true">&#10003;</span>
+            </div>
+            <div class="kf-kpi-val">
+              {{c.data.kpi.checkedIn}}
+              <span class="kf-kpi-inline-pct">({{c.data.kpi.checkinPct}}%)</span>
+            </div>
+            <div class="kf-kpi-sub">{{c.data.kpi.checkedIn}} of {{c.data.kpi.registered}} arrived</div>
+          </div>
+
+          <!-- KPI 3: Meals Redeemed -->
+          <div class="kf-kpi-card">
+            <div class="kf-kpi-top">
+              <span class="kf-kpi-label">Meals Redeemed</span>
+              <span class="kf-kpi-icon kf-kpi-icon-teal" aria-hidden="true">&#127869;</span>
+            </div>
+            <div class="kf-kpi-val">{{c.data.kpi.mealsRedeemed}}</div>
+            <div class="kf-kpi-sub">{{c.data.kpi.mealRedemptionPct}}% redemption rate</div>
+          </div>
+
+          <!-- KPI 4: Rejected Scans -->
+          <div class="kf-kpi-card">
+            <div class="kf-kpi-top">
+              <span class="kf-kpi-label">Rejected Scans</span>
+              <span class="kf-kpi-icon kf-kpi-icon-bad" aria-hidden="true">!</span>
+            </div>
+            <div class="kf-kpi-val kf-kpi-val-bad">{{c.data.kpi.rejectedScans}}</div>
+            <div class="kf-kpi-sub">{{c.data.kpi.rejectionRatePct}}% of total scans</div>
+          </div>
+        </section>
+
+        <!-- Row 2: Scans per Hour + Meals Redeemed by Type -->
+        <section class="kf-row-grid">
+          <div class="kf-panel">
+            <div class="kf-panel-head">
+              <h2>Scans per Hour</h2>
+              <div class="kf-legend">
+                <span class="kf-legend-item"><i class="kf-swatch kf-swatch-navy"></i>Entry</span>
+                <span class="kf-legend-item"><i class="kf-swatch kf-swatch-green"></i>Food</span>
+              </div>
+            </div>
+            <div class="kf-chart-wrap">
+              <canvas id="kf-hourly-chart" aria-label="Scans per hour bar chart"></canvas>
+            </div>
+          </div>
+
+          <div class="kf-panel">
+            <div class="kf-panel-head">
+              <h2>Meals Redeemed by Type</h2>
+            </div>
+            <div class="kf-meals-list" ng-if="c.data.mealsByType.length">
+              <div class="kf-meal-row" ng-repeat="m in c.data.mealsByType">
+                <div class="kf-meal-meta">
+                  <span class="kf-meal-name">{{m.label}}</span>
+                  <span class="kf-meal-stat">{{m.redeemed}} / {{m.total}} ({{m.pct}}%)</span>
+                </div>
+                <div class="kf-bar-track">
+                  <div class="kf-bar-fill kf-bar-teal" ng-style="{'width': m.pct + '%'}"></div>
+                </div>
+              </div>
+            </div>
+            <div class="kf-empty-inline" ng-if="!c.data.mealsByType.length">
+              No food coupons generated for this event yet.
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Top Rejection Reasons + Recent Gate Scans -->
+        <section class="kf-row-grid">
+          <div class="kf-panel">
+            <div class="kf-panel-head">
+              <h2>Top Rejection Reasons</h2>
+            </div>
+            <ul class="kf-rej-list" ng-if="c.data.rejections.length">
+              <li class="kf-rej-row" ng-repeat="r in c.data.rejections">
+                <span class="kf-rej-rank">{{$index + 1}}</span>
+                <span class="kf-rej-badge" ng-class="'kf-rej-badge-' + r.tone" aria-hidden="true">{{r.icon}}</span>
+                <div class="kf-rej-info">
+                  <span class="kf-rej-title">{{r.label}}</span>
+                  <span class="kf-rej-sub">{{r.count}} {{r.count === 1 ? 'scan' : 'scans'}}</span>
+                </div>
+                <span class="kf-rej-count">{{r.count}}</span>
+                <div class="kf-rej-bar-track">
+                  <div class="kf-rej-bar-fill"
+                       ng-class="'kf-rej-bar-' + r.tone"
+                       ng-style="{'width': r.barPct + '%'}"></div>
+                </div>
+              </li>
+            </ul>
+            <div class="kf-empty-inline" ng-if="!c.data.rejections.length">
+              Zero rejected scans recorded for this event.
+            </div>
+          </div>
+
+          <div class="kf-panel">
+            <div class="kf-panel-head">
+              <h2>Recent Gate Scans</h2>
+            </div>
+            <div class="kf-table-wrap" ng-if="c.data.recentScans.length">
+              <table class="kf-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Scan Type</th>
+                    <th>Attendee</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="s in c.data.recentScans">
+                    <td class="kf-td-time">{{s.time}}</td>
+                    <td>
+                      <span class="kf-type-tag" ng-class="s.isFood ? 'kf-type-food' : 'kf-type-entry'">
+                        {{s.typeLabel}}
+                      </span>
+                    </td>
+                    <td class="kf-td-name">{{s.attendee}}</td>
+                    <td>
+                      <span class="kf-res-pill" ng-class="s.ok ? 'kf-res-ok' : 'kf-res-bad'">
+                        {{s.resultLabel}}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="kf-empty-inline" ng-if="!c.data.recentScans.length">
+              No gate scans recorded yet.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

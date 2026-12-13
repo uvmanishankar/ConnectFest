@@ -573,161 +573,445 @@
     };
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>/* ServiceNow Next Experience palette */
-$sn-infinite-blue: #032d42;
-$sn-blue-2: #0b4a6b;
-$sn-wasabi: #62d84e;
-$sn-teal: #1f8476;
-$sn-border: #d5dde3;
-$sn-surface: #f6f8f9;
-$sn-text: #1b2a32;
-$sn-muted: #5b6b75;
-$sn-ok: #2e7d32;
-$sn-bad: #c62828;
-$sn-info: #0b5cab;
-
-.kf-reg {
-  max-width: 600px;
-  margin: 28px auto;
-  background: #fff;
-  border: 1px solid $sn-border;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(3, 45, 66, 0.08);
-  overflow: hidden;
-  color: $sn-text;
-
-  label { font-weight: 600; font-size: 13px; color: $sn-text; }
-  .form-control { border-radius: 6px; border-color: $sn-border; height: 40px; }
-  .form-control:focus { border-color: $sn-teal; box-shadow: 0 0 0 3px rgba(31, 132, 118, 0.2); }
-  .input-group .btn { height: 40px; }
-  .btn-primary { background: $sn-infinite-blue; border-color: $sn-infinite-blue; }
-  .btn-primary:hover, .btn-primary:focus { background: $sn-blue-2; border-color: $sn-blue-2; }
-  .btn-success { background: $sn-teal; border-color: $sn-teal; }
-  .btn-success:hover, .btn-success:focus { background: darken($sn-teal, 6%); border-color: darken($sn-teal, 6%); }
-  .btn:focus-visible { outline: 3px solid $sn-wasabi; outline-offset: 2px; }
-}
-
-.kf-head {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  background: linear-gradient(135deg, $sn-infinite-blue 0%, $sn-blue-2 100%);
-  color: #fff;
-  padding: 22px 26px;
-  border-bottom: 4px solid $sn-wasabi;
-
-  &amp;__mark {
-    flex: 0 0 42px; height: 42px; border-radius: 10px;
-    background: $sn-wasabi; color: $sn-infinite-blue;
-    font-weight: 800; font-size: 22px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  &amp;__title { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #fff; }
-  &amp;__sub { margin: 0; font-size: 13px; color: #c9dbe5; }
-}
-
-form { padding: 22px 26px 26px; }
-.kf-alert { border-radius: 8px; }
-.kf-muted { color: $sn-muted; font-size: 12px; }
-.kf-req { color: $sn-bad; }
-.kf-help { margin: 0 0 10px; }
-
-.kf-step {
-  border: 0; margin: 0 0 22px; padding: 0 0 18px;
-  border-bottom: 1px solid #eef2f4;
-
-  &amp;__title {
-    display: flex; align-items: center; gap: 10px;
-    border: 0; margin-bottom: 14px; width: auto;
-    font-size: 15px; font-weight: 700; color: $sn-infinite-blue;
-  }
-  &amp;__num {
-    width: 26px; height: 26px; border-radius: 50%;
-    background: $sn-infinite-blue; color: #fff;
-    font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
-    &amp;.is-done { background: $sn-teal; }
-  }
-}
-
-.kf-otp {
-  background: $sn-surface;
-  border: 1px solid $sn-border;
-  border-left: 4px solid $sn-teal;
-  border-radius: 8px;
-  padding: 14px 16px;
-
-  &amp;__info { font-size: 13px; margin: 0 0 12px; line-height: 1.5; }
-  &amp;__input { font-family: 'Courier New', monospace; font-size: 20px; letter-spacing: 8px; text-align: center; }
-}
-
-.kf-state {
-  padding: 34px 28px;
-  text-align: center;
-
-  h2 { font-size: 20px; margin: 10px 0 8px; color: $sn-infinite-blue; font-weight: 700; }
-  p { margin: 0 0 8px; }
-
-  &amp;__icon {
-    width: 56px; height: 56px; margin: 0 auto; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px; font-weight: 800; color: #fff;
-  }
-  &amp;--success .kf-state__icon { background: $sn-teal; }
-  &amp;--info .kf-state__icon { background: $sn-info; font-family: Georgia, serif; font-style: italic; }
-  &amp;__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
-}
-
-.kf-submit { border-radius: 8px; font-weight: 700; height: 48px; }
-
-/* ---------- Camera ---------- */
-.kf-cam {
-  position: relative; width: 100%; aspect-ratio: 4 / 3;
-  background: #0b1520; border-radius: 10px; overflow: hidden;
-  border: 2px solid $sn-border;
-  &amp;--live { border-color: $sn-blue-2; }
-  &amp;--captured { border-color: $sn-teal; }
-  &amp;--error { border-color: $sn-bad; }
-}
-.kf-cam-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.kf-stage { position: absolute; inset: 0; }
-.kf-cam-canvas, .kf-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.kf-cam-canvas { transform: scaleX(-1); }
-.kf-guide {
-  position: absolute; left: 50%; top: 8%; width: 46%; height: 78%;
-  transform: translateX(-50%);
-  border: 3px dashed rgba(255, 255, 255, 0.75);
-  border-radius: 50% 50% 42% 42% / 40% 40% 60% 60%;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
-  transition: border-color 0.2s ease; pointer-events: none;
-  &amp;--ok { border-color: $sn-wasabi; border-style: solid; }
-}
-.kf-loading, .kf-placeholder {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  color: #e2e8f0; font-size: 14px; background: rgba(3, 45, 66, 0.75);
-}
-.kf-placeholder-icon { font-size: 34px; }
-.kf-spinner {
-  width: 26px; height: 26px; border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff; border-radius: 50%; animation: kf-spin 0.8s linear infinite;
-}
-@keyframes kf-spin { to { transform: rotate(360deg); } }
-.kf-cam-msg { margin: 10px 0 0; border-radius: 8px; }
-.kf-checks {
-  list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 4px; font-size: 13px;
-  li { display: flex; align-items: baseline; gap: 6px; color: $sn-bad; &amp;.is-ok { color: $sn-ok; } }
-}
-.kf-dot { font-weight: 700; width: 14px; display: inline-block; }
-.kf-check-label { font-weight: 600; }
-.kf-check-hint { color: $sn-muted; }
-.kf-cam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
-
-@media (max-width: 480px) {
-  .kf-reg { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
-  form { padding: 16px; }
-  .kf-head { padding: 18px 16px; }
-}
-</css>
+        <css>$sn-infinite-blue: #032d42;&#13;
+$sn-blue-2: #0b4a6b;&#13;
+$sn-wasabi: #62d84e;&#13;
+$sn-teal: #1f8476;&#13;
+$sn-teal-dark: #17695e;&#13;
+$sn-border: #d5dde3;&#13;
+$sn-surface: #f6f8f9;&#13;
+$sn-text: #1b2a32;&#13;
+$sn-muted: #5b6b75;&#13;
+$sn-ok: #2e7d32;&#13;
+$sn-bad: #c62828;&#13;
+$sn-info: #0b5cab;&#13;
+$sn-font: 'Lato', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;&#13;
+&#13;
+/* ================= Base Card &amp; Typography ================= */&#13;
+.kf-reg {&#13;
+  max-width: 600px;&#13;
+  margin: 28px auto;&#13;
+  background: #ffffff;&#13;
+  border: 1px solid $sn-border;&#13;
+  border-radius: 12px;&#13;
+  box-shadow: 0 4px 16px rgba(3, 45, 66, 0.08);&#13;
+  overflow: hidden;&#13;
+  color: $sn-text;&#13;
+  font-family: $sn-font;&#13;
+  font-size: 14px;&#13;
+  line-height: 1.45;&#13;
+  -webkit-font-smoothing: antialiased;&#13;
+}&#13;
+&#13;
+.kf-reg h1,&#13;
+.kf-reg h2,&#13;
+.kf-reg p,&#13;
+.kf-reg label,&#13;
+.kf-reg legend,&#13;
+.kf-reg input,&#13;
+.kf-reg select,&#13;
+.kf-reg button,&#13;
+.kf-reg small {&#13;
+  font-family: $sn-font;&#13;
+}&#13;
+&#13;
+.kf-reg label {&#13;
+  font-weight: 700;&#13;
+  font-size: 13px;&#13;
+  color: $sn-text;&#13;
+  margin-bottom: 6px;&#13;
+}&#13;
+&#13;
+.kf-reg .form-control {&#13;
+  border: 1px solid $sn-border;&#13;
+  border-radius: 6px;&#13;
+  height: 40px;&#13;
+  padding: 8px 12px;&#13;
+  background-color: #ffffff;&#13;
+  color: $sn-text;&#13;
+  box-shadow: none;&#13;
+}&#13;
+&#13;
+.kf-reg .form-control:focus {&#13;
+  border-color: $sn-teal;&#13;
+  box-shadow: 0 0 0 3px rgba(31, 132, 118, 0.2);&#13;
+}&#13;
+&#13;
+.kf-reg .input-group .btn {&#13;
+  height: 40px;&#13;
+}&#13;
+&#13;
+.kf-reg .btn {&#13;
+  border-radius: 6px;&#13;
+  font-weight: 700;&#13;
+  font-size: 14px;&#13;
+  letter-spacing: 0.2px;&#13;
+}&#13;
+&#13;
+.kf-reg .btn:focus-visible {&#13;
+  outline: 3px solid $sn-wasabi;&#13;
+  outline-offset: 2px;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-primary {&#13;
+  background: $sn-infinite-blue;&#13;
+  border-color: $sn-infinite-blue;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-primary:hover,&#13;
+.kf-reg .btn-primary:focus {&#13;
+  background: $sn-blue-2;&#13;
+  border-color: $sn-blue-2;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-success {&#13;
+  background: $sn-teal;&#13;
+  border-color: $sn-teal;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-success:hover,&#13;
+.kf-reg .btn-success:focus {&#13;
+  background: $sn-teal-dark;&#13;
+  border-color: $sn-teal-dark;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-default {&#13;
+  background: #ffffff;&#13;
+  border-color: $sn-border;&#13;
+  color: $sn-infinite-blue;&#13;
+}&#13;
+&#13;
+.kf-reg .btn-default:hover {&#13;
+  background: $sn-surface;&#13;
+}&#13;
+&#13;
+/* ================= Header &amp; Brand Logo ================= */&#13;
+.kf-head {&#13;
+  background: linear-gradient(135deg, $sn-infinite-blue 0%, $sn-blue-2 100%);&#13;
+  color: #ffffff;&#13;
+  padding: 22px 26px 20px;&#13;
+  border-bottom: 4px solid $sn-wasabi;&#13;
+}&#13;
+&#13;
+.kf-brand {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+}&#13;
+&#13;
+.kf-brand-icon {&#13;
+  flex: 0 0 34px;&#13;
+  width: 34px;&#13;
+  height: 36px;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.kf-brand-text {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 10px;&#13;
+  line-height: 1.1;&#13;
+}&#13;
+&#13;
+.kf-brand-title {&#13;
+  font-family: $sn-font;&#13;
+  font-size: 22px;&#13;
+  font-weight: 900;&#13;
+  letter-spacing: -0.2px;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-brand-sub {&#13;
+  padding-left: 10px;&#13;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);&#13;
+  font-size: 14px;&#13;
+  font-weight: 700;&#13;
+  color: #c9dbe5;&#13;
+}&#13;
+&#13;
+.kf-head-sub {&#13;
+  margin: 10px 0 0;&#13;
+  font-size: 13px;&#13;
+  color: #c9dbe5;&#13;
+}&#13;
+&#13;
+/* ================= Form &amp; Steps ================= */&#13;
+.kf-reg form {&#13;
+  padding: 24px 26px 26px;&#13;
+}&#13;
+&#13;
+.kf-alert {&#13;
+  border-radius: 8px;&#13;
+}&#13;
+&#13;
+.kf-muted {&#13;
+  color: $sn-muted;&#13;
+  font-size: 12px;&#13;
+}&#13;
+&#13;
+.kf-req {&#13;
+  color: $sn-bad;&#13;
+}&#13;
+&#13;
+.kf-help {&#13;
+  margin: 0 0 10px;&#13;
+}&#13;
+&#13;
+.kf-step {&#13;
+  border: 0;&#13;
+  margin: 0 0 22px;&#13;
+  padding: 0 0 18px;&#13;
+  border-bottom: 1px solid #eef2f4;&#13;
+}&#13;
+&#13;
+.kf-step__title {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 10px;&#13;
+  border: 0;&#13;
+  margin: 0 0 14px;&#13;
+  padding: 0;&#13;
+  width: auto;&#13;
+  font-size: 15px;&#13;
+  font-weight: 700;&#13;
+  color: $sn-infinite-blue;&#13;
+}&#13;
+&#13;
+.kf-step__num {&#13;
+  width: 26px;&#13;
+  height: 26px;&#13;
+  border-radius: 50%;&#13;
+  background: $sn-infinite-blue;&#13;
+  color: #ffffff;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.kf-step__num.is-done {&#13;
+  background: $sn-teal;&#13;
+}&#13;
+&#13;
+/* ================= OTP Box ================= */&#13;
+.kf-otp {&#13;
+  background: $sn-surface;&#13;
+  border: 1px solid $sn-border;&#13;
+  border-left: 4px solid $sn-teal;&#13;
+  border-radius: 8px;&#13;
+  padding: 14px 16px;&#13;
+}&#13;
+&#13;
+.kf-otp__info {&#13;
+  font-size: 13px;&#13;
+  margin: 0 0 12px;&#13;
+  line-height: 1.5;&#13;
+}&#13;
+&#13;
+.kf-otp__input {&#13;
+  font-family: 'Courier New', monospace !important;&#13;
+  font-size: 20px;&#13;
+  letter-spacing: 8px;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+/* ================= Success / Already Registered ================= */&#13;
+.kf-state {&#13;
+  padding: 34px 28px;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.kf-state h2 {&#13;
+  font-size: 20px;&#13;
+  margin: 12px 0 8px;&#13;
+  color: $sn-infinite-blue;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kf-state p {&#13;
+  margin: 0 0 8px;&#13;
+}&#13;
+&#13;
+.kf-state__icon {&#13;
+  width: 56px;&#13;
+  height: 56px;&#13;
+  margin: 0 auto;&#13;
+  border-radius: 50%;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 28px;&#13;
+  font-weight: 900;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.kf-state--success .kf-state__icon {&#13;
+  background: $sn-teal;&#13;
+}&#13;
+&#13;
+.kf-state--info .kf-state__icon {&#13;
+  background: $sn-info;&#13;
+  font-family: Georgia, serif;&#13;
+  font-style: italic;&#13;
+}&#13;
+&#13;
+.kf-state__actions {&#13;
+  display: flex;&#13;
+  gap: 10px;&#13;
+  justify-content: center;&#13;
+  flex-wrap: wrap;&#13;
+  margin-top: 18px;&#13;
+}&#13;
+&#13;
+.kf-submit {&#13;
+  border-radius: 8px;&#13;
+  font-weight: 700;&#13;
+  height: 48px;&#13;
+  font-size: 15px;&#13;
+}&#13;
+&#13;
+/* ================= Camera ================= */&#13;
+.kf-cam {&#13;
+  position: relative;&#13;
+  width: 100%;&#13;
+  aspect-ratio: 4 / 3;&#13;
+  background: #0b1520;&#13;
+  border-radius: 10px;&#13;
+  overflow: hidden;&#13;
+  border: 2px solid $sn-border;&#13;
+}&#13;
+&#13;
+.kf-cam--live { border-color: $sn-blue-2; }&#13;
+.kf-cam--captured { border-color: $sn-teal; }&#13;
+.kf-cam--error { border-color: $sn-bad; }&#13;
+&#13;
+.kf-cam-video {&#13;
+  position: absolute;&#13;
+  width: 1px;&#13;
+  height: 1px;&#13;
+  opacity: 0;&#13;
+  pointer-events: none;&#13;
+}&#13;
+&#13;
+.kf-stage {&#13;
+  position: absolute;&#13;
+  top: 0;&#13;
+  right: 0;&#13;
+  bottom: 0;&#13;
+  left: 0;&#13;
+}&#13;
+&#13;
+.kf-cam-canvas,&#13;
+.kf-photo {&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  object-fit: cover;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.kf-cam-canvas {&#13;
+  transform: scaleX(-1);&#13;
+}&#13;
+&#13;
+.kf-guide {&#13;
+  position: absolute;&#13;
+  left: 50%;&#13;
+  top: 8%;&#13;
+  width: 46%;&#13;
+  height: 78%;&#13;
+  transform: translateX(-50%);&#13;
+  border: 3px dashed rgba(255, 255, 255, 0.75);&#13;
+  border-radius: 50% 50% 42% 42% / 40% 40% 60% 60%;&#13;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);&#13;
+  transition: border-color 0.2s ease;&#13;
+  pointer-events: none;&#13;
+}&#13;
+&#13;
+.kf-guide--ok {&#13;
+  border-color: $sn-wasabi;&#13;
+  border-style: solid;&#13;
+}&#13;
+&#13;
+.kf-loading,&#13;
+.kf-placeholder {&#13;
+  position: absolute;&#13;
+  top: 0;&#13;
+  right: 0;&#13;
+  bottom: 0;&#13;
+  left: 0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  gap: 8px;&#13;
+  color: #e2e8f0;&#13;
+  font-size: 14px;&#13;
+  background: rgba(3, 45, 66, 0.75);&#13;
+}&#13;
+&#13;
+.kf-placeholder-icon { font-size: 34px; }&#13;
+&#13;
+.kf-spinner {&#13;
+  width: 26px;&#13;
+  height: 26px;&#13;
+  border: 3px solid rgba(255, 255, 255, 0.3);&#13;
+  border-top-color: #ffffff;&#13;
+  border-radius: 50%;&#13;
+  animation: kf-spin 0.8s linear infinite;&#13;
+}&#13;
+&#13;
+@keyframes kf-spin { to { transform: rotate(360deg); } }&#13;
+&#13;
+.kf-cam-msg {&#13;
+  margin: 10px 0 0;&#13;
+  border-radius: 8px;&#13;
+}&#13;
+&#13;
+.kf-checks {&#13;
+  list-style: none;&#13;
+  padding: 0;&#13;
+  margin: 12px 0 0;&#13;
+  display: grid;&#13;
+  gap: 4px;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.kf-checks li {&#13;
+  display: flex;&#13;
+  align-items: baseline;&#13;
+  gap: 6px;&#13;
+  color: $sn-bad;&#13;
+}&#13;
+&#13;
+.kf-checks li.is-ok {&#13;
+  color: $sn-ok;&#13;
+}&#13;
+&#13;
+.kf-dot { font-weight: 700; width: 14px; display: inline-block; }&#13;
+.kf-check-label { font-weight: 700; }&#13;
+.kf-check-hint { color: $sn-muted; }&#13;
+&#13;
+.kf-cam-actions {&#13;
+  display: flex;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 8px;&#13;
+  margin: 12px 0 6px;&#13;
+}&#13;
+&#13;
+/* ================= Mobile ================= */&#13;
+@media (max-width: 480px) {&#13;
+  .kf-reg { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }&#13;
+  .kf-reg form { padding: 16px; }&#13;
+  .kf-head { padding: 18px 16px; }&#13;
+  .kf-brand-sub { padding-left: 0; border-left: 0; }&#13;
+}</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -736,7 +1020,15 @@ form { padding: 22px 26px 26px; }
         <has_preview>true</has_preview>
         <id>attendee_event_registration</id>
         <internal>false</internal>
-        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+    if (!document.getElementById('kf-font-lato')) {
+        var l = document.createElement('link');
+        l.id = 'kf-font-lato';
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap';
+        document.head.appendChild(l);
+    }
+}]]></link>
         <name>Attendee Event Registration</name>
         <option_schema/>
         <public>true</public>
@@ -912,21 +1204,31 @@ form { padding: 22px 26px 26px; }
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-11 15:22:31</sys_created_on>
         <sys_id>efc4fa56478d1310b925ee2f316d43ff</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>12</sys_mod_count>
         <sys_name>Attendee Event Registration</sys_name>
         <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
         <sys_policy/>
         <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
         <sys_update_name>sp_widget_efc4fa56478d1310b925ee2f316d43ff</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-12 10:58:25</sys_updated_on>
+        <sys_updated_on>2026-12-13 01:44:22</sys_updated_on>
         <template><![CDATA[<div class="kf-reg">
+  <!-- ============ HEADER ============ -->
   <header class="kf-head">
-    <span class="kf-head__mark" aria-hidden="true"></span>
-    <div>
-      <h1 class="kf-head__title">KonnectFest Event Registration</h1>
-      <p class="kf-head__sub">Verify your email and take a live photo to receive your QR event pass.</p>
+    <div class="kf-brand">
+      <svg class="kf-brand-icon" viewBox="0 0 38 40" width="34" height="36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="6.5" cy="9.5" r="3.4" fill="#e6edf3" />
+        <circle cx="6.5" cy="30.5" r="3.4" fill="#e6edf3" />
+        <path d="M17.5 6.5 Q11.5 14.5 4.8 18.7 Q3.4 20 4.8 21.3 Q11.5 25.5 17.5 33.5 Q13.8 25.5 12.2 20 Q13.8 14.5 17.5 6.5 Z" fill="#e6edf3" />
+        <rect x="20.5" y="5" width="13.5" height="13.5" rx="3.2" fill="#62d84e" />
+        <rect x="20.5" y="21.5" width="13.5" height="13.5" rx="3.2" fill="#62d84e" />
+      </svg>
+      <div class="kf-brand-text">
+        <span class="kf-brand-title">KonnectFest</span>
+        <span class="kf-brand-sub">Event Registration</span>
+      </div>
     </div>
+    <p class="kf-head-sub">Verify your email and take a live photo to receive your QR Event Pass.</p>
   </header>
 
   <!-- ============ SUCCESS ============ -->
