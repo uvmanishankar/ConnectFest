@@ -40,63 +40,82 @@
         <item_table/>
         <mandatory>false</mandatory>
         <message/>
-        <message_html><![CDATA[<div style="background-color: #f4f6f9; padding: 30px 15px; font-family: Arial, Helvetica, sans-serif; color: #1f2937;">
-<table style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0;" role="presentation" width="100%" cellspacing="0" cellpadding="0"><!-- Header Banner -->
+        <message_html><![CDATA[<table style="background-color: #f4f7f9; padding: 24px 12px; font-family: 'Lato','Helvetica Neue',Arial,sans-serif;" role="presentation" border="0" width="100%" cellspacing="0" cellpadding="0">
 <tbody>
 <tr>
-<td style="background-color: #0f2942; padding: 22px 28px;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<td align="center"><!-- Main Email Card -->
+<table style="max-width: 600px; width: 100%; background-color: #ffffff; border: 1px solid #d5dde3; border-radius: 10px; overflow: hidden;" role="presentation" border="0" width="600" cellspacing="0" cellpadding="0"><!-- Header: Infinite Blue + Wasabi Green Border -->
 <tbody>
 <tr>
-<td style="vertical-align: middle;">
-<table role="presentation" cellspacing="0" cellpadding="0">
+<td style="background-color: #032d42; padding: 24px 24px 20px 24px; border-bottom: 4px solid #62d84e;" align="center">
+<table style="width: 34.9692%;" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
 <tbody>
 <tr>
-<td style="padding-right: 12px; vertical-align: middle;"><img style="display: block; border-radius: 8px;" src="sn_events_icon.png" alt="ServiceNow" width="34" height="34"></td>
-<td style="color: #ffffff; font-size: 20px; font-weight: bold; letter-spacing: 0.3px; vertical-align: middle;">ServiceNow Events</td>
+<td style="padding-right: 10px; width: 37.0164%;" valign="middle"><img style="display: block; border: 0;" title="Gemini_Generated_Image_7hr2r77hr2r77hr2.png" src="/sys_attachment.do?sys_id=f6a40b3a47859310b925ee2f316d4376" alt="KonnectFest" width="61" height="61"></td>
+<td style="width: 62.9836%;" valign="middle"><span style="font-family: 'Lato','Helvetica Neue',Arial,sans-serif; font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: -0.2px;">KonnectFest</span></td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top: 12px; font-size: 12px; font-weight: bold; letter-spacing: 1.4px; text-transform: uppercase; color: #62d84e;">Official Event Pass</div>
+<div style="margin-top: 4px; font-size: 20px; font-weight: bold; color: #ffffff;">${event.event_name}</div>
+</td>
+</tr>
+<!-- Body Content -->
+<tr>
+<td style="padding: 26px 28px 20px 28px; color: #1b2a32; font-size: 14px; line-height: 1.55;">
+<p style="margin: 0 0 12px 0; font-size: 16px; font-weight: bold; color: #032d42;">Hi ${full_name}, your pass is ready!</p>
+<p style="margin: 0 0 18px 0; color: #5b6b75;">Your registration for <strong>${event.event_name}</strong> is confirmed. Present the QR code below at the registration desk for entry verification.</p>
+<!-- Event Details Box (Teal Left Accent) -->
+<table style="background-color: #f6f8f9; border: 1px solid #e2e8f0; border-left: 4px solid #1f8476; border-radius: 6px; margin-bottom: 22px;" role="presentation" border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="padding: 14px 16px; font-size: 13px; color: #1b2a32;">
+<table role="presentation" border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="padding: 4px 0; color: #5b6b75; font-weight: bold; text-transform: uppercase; font-size: 11px;" width="110">Event</td>
+<td style="padding: 4px 0; font-weight: bold; color: #032d42;">${event.event_name}</td>
+</tr>
+<tr>
+<td style="padding: 4px 0; color: #5b6b75; font-weight: bold; text-transform: uppercase; font-size: 11px;" width="110">Date &amp; Time</td>
+<td style="padding: 4px 0;">${event.start_date}</td>
+</tr>
+<tr>
+<td style="padding: 4px 0; color: #5b6b75; font-weight: bold; text-transform: uppercase; font-size: 11px;" width="110">Venue</td>
+<td style="padding: 4px 0;">${event.venue}</td>
+</tr>
+<tr>
+<td style="padding: 4px 0; color: #5b6b75; font-weight: bold; text-transform: uppercase; font-size: 11px;" width="110">Pass ID</td>
+<td style="padding: 4px 0; font-family: 'Courier New',monospace; font-weight: bold; color: #1f8476;">${qr_token}</td>
 </tr>
 </tbody>
 </table>
 </td>
-<td style="vertical-align: middle;" align="right"><span style="background-color: #62d84e; color: #0b2419; font-size: 12px; font-weight: bold; padding: 6px 12px; border-radius: 20px; display: inline-block;"> ✓ Registration Confirmed </span></td>
 </tr>
 </tbody>
 </table>
-</td>
-</tr>
-<!-- Greeting & Intro -->
+<!-- QR Code + Add to Calendar Button (Rendered by Mail Script) -->
+<table style="border: 1px solid #d5dde3; border-radius: 8px; background-color: #ffffff;" role="presentation" border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
 <tr>
-<td style="padding: 28px 28px 10px 28px;">
-<p style="margin: 0 0 12px 0; font-size: 16px; font-weight: bold; color: #0f2942;">Hi ${full_name},</p>
-<p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #4b5563;">Your registration for <strong>${event.event_name}</strong> is complete! Please keep this email handy&mdash;your official QR event pass and entry details are below.</p>
-</td>
+<td style="padding: 20px 16px;" align="center">${mail_script:render_event_qr}</td>
 </tr>
-<!-- Embedded QR Pass from Mail Script -->
-<tr>
-<td style="padding: 0 28px 20px 28px;" align="center">${mail_script:render_event_qr}</td>
-</tr>
-<!-- Important Check-In Instructions -->
-<tr>
-<td style="padding: 0 28px 28px 28px;">
-<div style="background-color: #eef6ff; border-left: 4px solid #1d4ed8; border-radius: 4px; padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #1e3a8a;"><strong>Important Check-In Instructions:</strong>
-<ul style="margin: 8px 0 0 0; padding-left: 18px;">
-<li>Present this QR code at the registration desk along with your valid <strong>Photo ID</strong>.</li>
-<li>This QR code is valid for <strong>one-time entry only</strong> and automatically invalidates once scanned.</li>
-<li>Your digital <strong>food coupons</strong> will be generated and activated immediately after check-in.</li>
-</ul>
-</div>
+</tbody>
+</table>
+<!-- Manage Pass Link -->
+<p style="margin: 18px 0 0 0; text-align: center; font-size: 12px; color: #5b6b75;">Need to resend or cancel your pass? <a style="color: #1f8476; font-weight: bold; text-decoration: none;" href="https://dev514893.service-now.com/sp?id=manage_pass">Manage My Pass</a></p>
 </td>
 </tr>
 <!-- Footer -->
 <tr>
-<td style="background-color: #f8fafc; padding: 18px 28px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.5;">
-<p style="margin: 0 0 4px 0;"><strong>ServiceNow Event Management Team</strong></p>
-<p style="margin: 0;">This is an automated confirmation email. Please do not reply directly to this message.</p>
-</td>
+<td style="background-color: #f6f8f9; border-top: 1px solid #e2e8f0; padding: 14px 24px; font-size: 11px; color: #5b6b75; line-height: 1.5;" align="center">Food coupons will be generated and emailed automatically once you check in at the gate.<br>&copy; KonnectFest Event Management &bull; Powered by ServiceNow</td>
 </tr>
 </tbody>
 </table>
-</div>]]></message_html>
+</td>
+</tr>
+</tbody>
+</table>]]></message_html>
         <message_list/>
         <message_text/>
         <name>Send Event Pass</name>
@@ -118,7 +137,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>97d81a5247c91310b925ee2f316d43b9</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>Send Event Pass</sys_name>
         <sys_overrides/>
         <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
@@ -126,7 +145,7 @@
         <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
         <sys_update_name>sysevent_email_action_97d81a5247c91310b925ee2f316d43b9</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-12 03:44:34</sys_updated_on>
+        <sys_updated_on>2026-12-13 05:52:32</sys_updated_on>
         <sys_version>2</sys_version>
         <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
         <type>email</type>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Download Event ICS</name>
+        <operation_script><![CDATA[(function process(request, response) {
+    var ev = new GlideRecord('x_2347303_konnec_0_event');
+    if (!ev.get(request.pathParams.event_id)) {
+        response.setStatus(404);
+        return;
+    }
+
+    function toIcsUtc(val) {
+        var gdt = new GlideDateTime(val);
+        return gdt.getValue().replace(/[-:]/g, '').replace(' ', 'T') + 'Z';
+    }
+
+    function esc(str) {
+        return String(str || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/;/g, '\\;')
+            .replace(/,/g, '\\,')
+            .replace(/\r?\n/g, '\\n');
+    }
+
+    var startVal = ev.getValue('start_date');
+    var endVal = ev.getValue('end_date') || startVal;
+    var venue = ev.isValidField('venue') ? ev.getValue('venue') : 'TBD';
+
+    var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//KonnectFest//ServiceNow//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' + ev.getUniqueValue() + '@konnectfest.service-now.com',
+        'DTSTAMP:' + toIcsUtc(new GlideDateTime().getValue()),
+        'DTSTART:' + toIcsUtc(startVal),
+        'DTEND:' + toIcsUtc(endVal),
+        'SUMMARY:' + esc(ev.getValue('event_name') || 'KonnectFest Event'),
+        'LOCATION:' + esc(venue || 'TBD'),
+        'DESCRIPTION:Present your KonnectFest QR Event Pass at the registration desk.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+    ].join('\r\n');
+
+    response.setStatus(200);
+    response.setContentType('text/calendar; charset=utf-8');
+    response.setHeader('Content-Disposition', 'attachment; filename="konnectfest_event.ics"');
+    response.getStreamWriter().writeString(ics);
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_2347303_konnec_0/calendar/ics/{event_id}</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/ics/{event_id}</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 05:58:28</sys_created_on>
+        <sys_id>86a64ffe47859310b925ee2f316d43c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Download Event ICS</sys_name>
+        <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
+        <sys_update_name>sys_ws_operation_86a64ffe47859310b925ee2f316d43c2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 05:58:28</sys_updated_on>
+        <web_service_definition display_value="KonnectFest Calendar">b3c507be47859310b925ee2f316d43d8</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>
