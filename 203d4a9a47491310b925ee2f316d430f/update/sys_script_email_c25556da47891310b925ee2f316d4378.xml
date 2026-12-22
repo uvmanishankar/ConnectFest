@@ -3,45 +3,81 @@
         <name>render_event_qr</name>
         <new_lines_to_html>false</new_lines_to_html>
         <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
-    var token = current.getValue('qr_token');
-    var qrUrl = 'https://quickchart.io/qr?size=240&text=' + encodeURIComponent(token);
+    var evName = current.event.event_name.toString() || 'KonnectFest Event';
+    var startDate = current.event.start_date.getDisplayValue() || 'TBD';
+    var venue = current.event.venue.toString() || 'TBD';
+    var fullName = current.getValue('full_name') || 'Attendee';
+    var token = current.getValue('qr_token') || '';
+    var expiry = current.qr_expiry.getDisplayValue() || '';
+
+    // Override subject safely so ${event.event_name} is never blank
+    email.setSubject('Your Official Event Pass: ' + evName);
+
+    var qrUrl = 'https://quickchart.io/qr?size=220&text=' + encodeURIComponent(token);
     var icsUrl = gs.getProperty('glide.servlet.uri') + 'api/x_2347303_konnec_0/calendar/ics/' + current.getValue('event');
 
-    template.print('<div style="margin:0 auto;border:1px solid #d5dde3;border-radius:8px;padding:24px;max-width:440px;font-family:\'Lato\',\'Helvetica Neue\',Arial,sans-serif;text-align:center;color:#1b2a32;background:#ffffff;">');
-    template.print('<h2 style="margin-top:0;color:#032d42;font-size:18px;">' + current.event.event_name + ' - Official Event Pass</h2>');
-    template.print('<img src="' + qrUrl + '" alt="Event Pass QR" style="margin:14px auto;display:block;" />');
-    template.print('<p style="margin:6px 0;"><strong>Attendee:</strong> ' + current.full_name + '</p>');
-    template.print('<p style="margin:6px 0;"><strong>Event Start:</strong> ' + current.event.start_date.getDisplayValue() + '</p>');
-    template.print('<p style="margin:6px 0;"><strong>Venue:</strong> ' + current.event.venue + '</p>');
-    template.print('<p style="background:#fff3cd;padding:8px 10px;border-radius:6px;margin:12px 0;font-size:13px;"><strong>QR Valid Until:</strong> ' + current.qr_expiry.getDisplayValue() + ' (One-Time Entry)</p>');
+    // Greeting
+    template.print('<p style="margin:0 0 10px 0;font-size:16px;font-weight:bold;color:#032d42;">Hi ' + fullName + ', your pass is ready!</p>');
+    template.print('<p style="margin:0 0 18px 0;font-size:14px;line-height:1.55;color:#5b6b75;">Your registration for <strong style="color:#1b2a32;">' + evName + '</strong> is confirmed. Present the QR code below at the registration desk for entry verification.</p>');
 
-    // Add to Calendar (.ics) Button (Gmail & Outlook safe)
+    // Event Details Box (single-line labels + wrapping Pass ID)
     template.print(
-        '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:18px auto 12px auto;">' +
-          '<tr>' +
-            '<td align="center" bgcolor="#032d42" style="border-radius:6px;">' +
-              '<a href="' + icsUrl + '" target="_blank" style="display:inline-block;padding:12px 24px;font-family:\'Lato\',Arial,sans-serif;font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;border:1px solid #032d42;">' +
-                '&#128197;&nbsp;&nbsp;Add to Calendar (.ics)' +
-              '</a>' +
-            '</td>' +
-          '</tr>' +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f8f9;border:1px solid #e2e8f0;border-left:4px solid #1f8476;border-radius:6px;margin-bottom:22px;">' +
+          '<tr><td style="padding:14px 16px;font-size:13px;color:#1b2a32;">' +
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+              '<tr>' +
+                '<td width="95" style="padding:5px 12px 5px 0;color:#5b6b75;font-weight:bold;text-transform:uppercase;font-size:11px;white-space:nowrap;vertical-align:top;">Event</td>' +
+                '<td style="padding:5px 0;font-weight:bold;color:#032d42;">' + evName + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td width="95" style="padding:5px 12px 5px 0;color:#5b6b75;font-weight:bold;text-transform:uppercase;font-size:11px;white-space:nowrap;vertical-align:top;">Date &amp; Time</td>' +
+                '<td style="padding:5px 0;">' + startDate + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td width="95" style="padding:5px 12px 5px 0;color:#5b6b75;font-weight:bold;text-transform:uppercase;font-size:11px;white-space:nowrap;vertical-align:top;">Venue</td>' +
+                '<td style="padding:5px 0;">' + venue + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td width="95" style="padding:5px 12px 5px 0;color:#5b6b75;font-weight:bold;text-transform:uppercase;font-size:11px;white-space:nowrap;vertical-align:top;">Pass ID</td>' +
+                '<td style="padding:5px 0;font-family:\'Courier New\',monospace;font-weight:bold;color:#1f8476;word-break:break-all;">' + token + '</td>' +
+              '</tr>' +
+            '</table>' +
+          '</td></tr>' +
         '</table>'
     );
 
-    template.print('<p style="color:#5b6b75;font-size:12px;margin:10px 0 0 0;">Present this QR code along with your Photo ID at the entrance. Digital food coupons activate immediately after check-in.</p>');
-    template.print('</div>');
+    // Single QR Code + Add to Calendar Card
+    template.print(
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dde3;border-radius:8px;background-color:#ffffff;">' +
+          '<tr><td align="center" style="padding:20px 16px;text-align:center;">' +
+            '<div style="font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:1.2px;color:#5b6b75;margin-bottom:12px;">Scan at Registration Desk</div>' +
+            '<img src="' + qrUrl + '" alt="Event Pass QR" width="210" height="210" style="display:block;margin:0 auto 14px auto;border:1px solid #d5dde3;border-radius:8px;padding:8px;background:#ffffff;" />' +
+            '<p style="background:#fff3cd;padding:8px 12px;border-radius:6px;margin:0 0 16px 0;font-size:12px;color:#92400e;"><strong>QR Valid Until:</strong> ' + expiry + ' (One-Time Entry)</p>' +
+            '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 12px auto;">' +
+              '<tr>' +
+                '<td align="center" bgcolor="#032d42" style="border-radius:6px;">' +
+                  '<a href="' + icsUrl + '" target="_blank" style="display:inline-block;padding:12px 24px;font-family:\'Lato\',Arial,sans-serif;font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;border:1px solid #032d42;">' +
+                    '&#128197;&nbsp;&nbsp;Add to Calendar (.ics)' +
+                  '</a>' +
+                '</td>' +
+              '</tr>' +
+            '</table>' +
+            '<p style="color:#5b6b75;font-size:12px;margin:8px 0 0 0;">Present this QR code along with your Photo ID at the entrance.</p>' +
+          '</td></tr>' +
+        '</table>'
+    );
 })(current, template, email, email_action, event);]]></script>
         <sys_class_name>sys_script_email</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-11 13:06:44</sys_created_on>
         <sys_id>c25556da47891310b925ee2f316d4378</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>render_event_qr</sys_name>
         <sys_package display_value="KonnectFest" source="x_2347303_konnec_0">203d4a9a47491310b925ee2f316d430f</sys_package>
         <sys_policy/>
         <sys_scope display_value="KonnectFest">203d4a9a47491310b925ee2f316d430f</sys_scope>
         <sys_update_name>sys_script_email_c25556da47891310b925ee2f316d4378</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-13 06:02:02</sys_updated_on>
+        <sys_updated_on>2026-12-13 09:56:00</sys_updated_on>
     </sys_script_email>
 </record_update>
